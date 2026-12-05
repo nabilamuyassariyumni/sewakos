@@ -97,7 +97,13 @@ class PaymentController extends Controller
     // Callback Midtrans
     public function callback(Request $request)
     {
-        // BYPASS SIGNATURE UNTUK DEVELOPMENT
+        // Log semua request masuk (untuk audit)
+        Log::info('Midtrans Callback Received', [
+            'ip' => $request->ip(),
+            'order_id' => $request->order_id,
+            'status' => $request->transaction_status,
+        ]);
+
         $orderId = $request->order_id;
         $transactionStatus = $request->transaction_status;
         $paymentType = $request->payment_type;
