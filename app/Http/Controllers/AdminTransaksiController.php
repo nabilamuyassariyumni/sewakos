@@ -35,7 +35,7 @@ class AdminTransaksiController extends Controller
         $cari = $request->input('cari', $request->input('q', ''));
         if (!empty($cari)) {
             $query->where(function ($q) use ($cari) {
-                $q->where('order_id', 'like', "%{$cari}%")
+                $q->where('midtrans_order_id', 'like', "%{$cari}%")
                     ->orWhereHas('kos', function ($subKos) use ($cari) {
                         $subKos->where('nama_kos', 'like', "%{$cari}%");
                     })

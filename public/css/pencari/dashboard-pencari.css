@@ -368,22 +368,58 @@ input:checked + .slider:before { transform: translateX(18px); }
 }
 
 /* =========================================
-   RESPONSIVE
+   RESPONSIVE DASHBOARD PENCARI
    ========================================= */
 @media (max-width: 1024px) {
-    .hero-section { grid-template-columns: 1fr; }
-    .hero-image { min-height: 250px; }
-    .main-layout { grid-template-columns: 1fr; }
-    .filter-sidebar { position: static; }
-    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-section {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        min-height: 200px;
+    }
+
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-sidebar {
+        position: static;
+    }
 }
 
 @media (max-width: 768px) {
-    .sewa-navbar { flex-direction: column; gap: 12px; padding: 12px; }
-    .sewa-nav-menu { flex-wrap: wrap; justify-content: center; }
-    .hero-content { padding: 24px; }
-    .hero-content h1 { font-size: 28px; }
-    .listing-grid-modern { grid-template-columns: 1fr; }
-    .footer-grid { grid-template-columns: 1fr; }
-    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+    .sewa-container {
+        padding: 16px;
+    }
+
+    .hero-content {
+        padding: 24px;
+    }
+
+    .hero-content h1 {
+        font-size: 24px;
+    }
+
+    .listing-grid-modern {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-search-form {
+        flex-direction: column;
+    }
+
+    .hero-search-form button {
+        width: 100%;
+    }
+
+    .listing-header {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .sort-dropdown {
+        width: 100%;
+        justify-content: space-between;
+    }
 }

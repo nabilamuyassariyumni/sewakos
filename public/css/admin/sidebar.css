@@ -160,11 +160,42 @@
     color: #FFFFFF;
 }
 
-/* Responsif untuk layar kecil */
+/* =========================================
+   RESPONSIVE SIDEBAR
+   ========================================= */
 @media (max-width: 768px) {
+    .pemilik-sidebar,
     .admin-sidebar {
-        width: 100%;
-        height: auto;
-        position: relative;
+        position: fixed;
+        left: -100%;
+        top: 0;
+        height: 100vh;
+        z-index: 1000;
+        transition: left 0.3s ease;
+        width: 260px;
+    }
+
+    .pemilik-sidebar.open,
+    .admin-sidebar.open {
+        left: 0;
+    }
+
+    .pemilik-main,
+    .admin-main {
+        margin-left: 0 !important;
+        padding: 16px;
+    }
+
+    /* Overlay gelap saat sidebar terbuka */
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+        display: none;
+    }
+
+    .sidebar-overlay.active {
+        display: block;
     }
 }
