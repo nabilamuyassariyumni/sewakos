@@ -1,178 +1,484 @@
-
-/* Container utama */
-.kos-container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 32px 20px;
-    color: #243247;
+* {
+    box-sizing: border-box;
 }
 
-/* Judul halaman */
-.kos-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
-}
-
-.kos-heading h1,
-.kos-form-card h1 {
-    margin: 0 0 8px;
-    font-size: 26px;
-    font-weight: 700;
-}
-
-.kos-heading p,
-.kos-form-card > p {
+.pemilik-body {
     margin: 0;
-    color: #718096;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #F5F7FA;
+    color: #172B4D;
 }
 
-/* Kartu data kos */
-.kos-card {
+.pemilik-wrapper {
     display: flex;
-    gap: 24px;
-    padding: 20px;
-    margin-bottom: 20px;
-    background: #fff;
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    min-height: 100vh;
 }
 
-.kos-photo {
-    width: 240px;
-    min-height: 190px;
-    max-height: 240px;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-.kos-photo-empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #edf4ff;
-    color: #55739b;
-    text-align: center;
-    padding: 16px;
-}
-
-.kos-card-content {
+.pemilik-main {
     flex: 1;
     min-width: 0;
+    display: flex;
+    flex-direction: column;
 }
 
-.kos-card-content h3 {
-    margin: 0 0 10px;
-    font-size: 21px;
-    font-weight: 700;
-}
-
-.kos-card-content p {
-    margin: 8px 0;
-    color: #526174;
-    overflow-wrap: anywhere;
-}
-
-.kos-price {
-    color: #2456a6 !important;
-    font-size: 19px;
-    font-weight: 700;
-}
-
-/* Tombol */
-.kos-btn {
-    display: inline-flex;
-    justify-content: center;
+/* Topbar */
+.pemilik-topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #E6EAF0;
+    padding: 12px 28px;
+    display: flex;
     align-items: center;
-    padding: 10px 16px;
-    border: 0;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topbar-search {
+    position: relative;
+    width: 340px;
+    max-width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #9CA3AF;
+    pointer-events: none;
+}
+
+.topbar-search input {
+    width: 100%;
+    padding: 8px 14px 8px 34px;
+    border: 1px solid #E2E6EC;
     border-radius: 8px;
+    font-size: 13px;
+    color: #172B4D;
+    background-color: #F9FAFB;
+}
+
+.topbar-search input:focus {
+    outline: none;
+    border-color: #0052CC;
+    background-color: #ffffff;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.topbar-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #5E6C84;
+}
+
+.topbar-profile-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #F0F2F5;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     font-size: 14px;
+}
+
+/* Main Content */
+.pemilik-content {
+    padding: 24px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.page-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.page-header-row h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.page-header-row p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #6B7280;
+}
+
+.btn-primary-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: #0052CC;
+    color: #ffffff;
+    border: 1px solid #0052CC;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 13px;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
-    transition: 0.2s;
 }
 
-.kos-btn-primary {
-    background: #356ac3;
-    color: #fff;
+.btn-primary-add:hover {
+    background-color: #0747A6;
 }
 
-.kos-btn-primary:hover {
-    background: #2855a1;
+.kos-alert {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+    font-size: 13px;
 }
 
-.kos-btn-edit {
-    background: #e0edff;
-    color: #2456a6;
+.kos-alert-error {
+    background-color: #FEF2F2;
+    color: #991B1B;
+    border-color: #FECACA;
 }
 
-.kos-btn-delete {
-    background: #fee2e2;
-    color: #b42318;
-}
-
-.kos-btn-secondary {
-    background: #edf0f5;
-    color: #344054;
-}
-
-.kos-actions {
+/* Filter Toolbar */
+.filter-toolbar {
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 18px;
 }
 
-.kos-actions form {
-    margin: 0;
+.filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
-/* Status */
-.kos-status {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 12px;
+.filter-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #E5E7EB;
+    background-color: #ffffff;
+    color: #4B5563;
+    transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+    border-color: #CBD5E1;
+    color: #111827;
+}
+
+.filter-pill.active {
+    background-color: #0052CC;
+    border-color: #0052CC;
+    color: #ffffff;
+}
+
+.kos-search-box {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+}
+
+.kos-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12.5px;
+    color: #9CA3AF;
+    pointer-events: none;
+}
+
+.kos-search-box input {
+    width: 100%;
+    padding: 7px 12px 7px 32px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #172B4D;
+    background-color: #ffffff;
+}
+
+.kos-search-box input:focus {
+    outline: none;
+    border-color: #0052CC;
+}
+
+/* Kos Cards */
+.kos-card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.kos-item-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    background-color: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 14px 18px;
+}
+
+.kos-card-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+    flex: 1;
+}
+
+.kos-thumb-wrap {
+    width: 132px;
+    height: 92px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #F3F4F6;
+    flex-shrink: 0;
+    border: 1px solid #E5E7EB;
+}
+
+.kos-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.kos-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9CA3AF;
+    font-size: 22px;
+}
+
+.kos-info-col {
+    min-width: 0;
+    flex: 1;
+}
+
+.kos-badges-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+
+.badge-kategori {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+}
+
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 9px;
+    border-radius: 999px;
+}
+
+.badge-status.is-verified {
+    background-color: #ECFDF5;
+    color: #059669;
+}
+
+.badge-status.is-pending {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.badge-status.is-rejected {
+    background-color: #FEF2F2;
+    color: #DC2626;
+}
+
+.kos-title {
+    margin: 0 0 5px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.kos-address {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #6B7280;
+    margin-bottom: 10px;
+}
+
+.kos-address span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.kos-metrics-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 12.5px;
+    color: #374151;
+}
+
+.metric-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.metric-avail {
+    color: #059669;
     font-weight: 600;
 }
 
-.kos-status-available {
-    background: #dcfce7;
-    color: #166534;
+.metric-unavail {
+    color: #DC2626;
+    font-weight: 600;
 }
 
-.kos-status-unavailable {
-    background: #fee2e2;
-    color: #991b1b;
-}
-
-/* Kondisi data kosong */
-.kos-empty {
-    padding: 50px 20px;
-    text-align: center;
-    background: #fff;
-    border: 1px dashed #b8cbe5;
-    border-radius: 14px;
-}
-
-.kos-empty h3 {
-    margin-bottom: 10px;
-    font-size: 21px;
+.metric-price strong {
+    color: #111827;
     font-weight: 700;
 }
 
-.kos-empty p {
-    margin-bottom: 20px;
-    color: #718096;
+.metric-price span {
+    color: #6B7280;
+    font-size: 11.5px;
 }
 
-/* Form tambah dan edit */
+/* Action Buttons Column */
+.kos-actions-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 7px;
+    width: 148px;
+    flex-shrink: 0;
+}
+
+.btn-kelola-kamar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: #0052CC;
+    color: #ffffff;
+    border: 1px solid #0052CC;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-kelola-kamar:hover {
+    background-color: #0747A6;
+}
+
+.kos-secondary-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+}
+
+.kos-secondary-actions form {
+    margin: 0;
+    display: flex;
+}
+
+.btn-secondary-sm {
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #E5E7EB;
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-secondary-sm:hover {
+    background-color: #F9FAFB;
+    border-color: #D1D5DB;
+}
+
+.btn-hapus-sm:hover {
+    color: #DC2626;
+    border-color: #FECACA;
+    background-color: #FEF2F2;
+}
+
+.kos-footer-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+    font-size: 12.5px;
+    color: #6B7280;
+}
+
+.empty-state-card {
+    background-color: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 36px 20px;
+    text-align: center;
+    color: #6B7280;
+    font-size: 13.5px;
+}
+
+.empty-state-card p {
+    margin: 0 0 14px;
+}
+
+/* Form Tambah dan Edit */
 .kos-form-card {
     padding: 28px;
     background: #fff;
@@ -182,7 +488,8 @@
 }
 
 .kos-form-card > p {
-    margin-bottom: 24px;
+    margin: 0 0 24px;
+    color: #718096;
 }
 
 .kos-form-grid {
@@ -221,13 +528,6 @@
     font: inherit;
 }
 
-.kos-field input:focus,
-.kos-field select:focus,
-.kos-field textarea:focus {
-    outline: 2px solid #bfd7ff;
-    border-color: #356ac3;
-}
-
 .kos-field small {
     color: #b42318;
 }
@@ -248,163 +548,72 @@
     margin-top: 28px;
 }
 
-/* Pesan */
-.kos-alert {
-    padding: 14px 16px;
-    margin-bottom: 20px;
+.kos-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 16px;
+    border: 0;
     border-radius: 8px;
-    background: #dcfce7;
-    color: #166534;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
 }
 
-.kos-alert-error {
-    background: #fee2e2;
-    color: #991b1b;
+.kos-btn-primary {
+    background: #0052CC;
+    color: #fff;
 }
 
-/* Tampilan HP */
-@media (max-width: 640px) {
-    .kos-container {
-        padding: 20px 14px;
-    }
+.kos-btn-secondary {
+    background: #edf0f5;
+    color: #344054;
+}
 
-    .kos-card {
+@media (max-width: 900px) {
+    .kos-item-card {
         flex-direction: column;
-        padding: 14px;
+        align-items: stretch;
     }
-
-    .kos-photo {
+    .kos-actions-col {
         width: 100%;
-        max-height: 230px;
+        flex-direction: row;
+        align-items: center;
     }
-
-    .kos-form-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .kos-field-full {
-        grid-column: auto;
-    }
-
-    .kos-form-card {
-        padding: 18px;
-    }
-
-    .kos-heading h1,
-    .kos-form-card h1 {
-        font-size: 22px;
-    }
-
-    .kos-form-actions .kos-btn {
+    .btn-kelola-kamar {
         flex: 1;
     }
+    .kos-secondary-actions {
+        width: 180px;
+        flex-shrink: 0;
+    }
 }
 
-
-/* Status verifikasi kos */
-.verifikasi-status {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 600;
-    margin-left: 5px;
-}
-
-.verifikasi-menunggu {
-    color: #92400e;
-    background-color: #fef3c7;
-}
-
-.verifikasi-disetujui {
-    color: #166534;
-    background-color: #dcfce7;
-}
-
-.verifikasi-ditolak {
-    color: #991b1b;
-    background-color: #fee2e2;
-}
-
-
-/* Form pengajuan booking */
-.detail-duration {
-    margin-top: 18px;
-}
-
-.detail-duration label {
-    display: block;
-    margin-bottom: 8px;
-    color: #15336F;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.detail-duration-select {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid #E2E8F0;
-    border-radius: 8px;
-    background: #FFFFFF;
-    color: #15336F;
-    font-size: 14px;
-    box-sizing: border-box;
-}
-
-.detail-duration-select:focus {
-    outline: none;
-    border-color: #2166F3;
-}
-
-textarea.detail-duration-select {
-    resize: vertical;
-    font-family: inherit;
-}
-
-/* Pesan booking */
-.booking-alert {
-    padding: 12px;
-    margin: 15px 0;
-    border-radius: 8px;
-    font-size: 13px;
-}
-
-.booking-success {
-    background: #E8F8EF;
-    color: #16834A;
-}
-
-.booking-error {
-    background: #FFF0F0;
-    color: #C0392B;
-}
-
-.booking-error ul {
-    padding-left: 18px;
-    margin: 0;
-}
-
-/* Tombol booking */
-.detail-booking-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
-.alert-success {
-    background: #E8F8EF;
-    color: #16834A;
-    padding: 14px 18px;
-    border-radius: 10px;
-    margin-bottom: 18px;
-    font-size: 13px;
-}
-
-.alert-error {
-    background: #FFF0F0;
-    color: #DC4545;
-    padding: 14px 18px;
-    border-radius: 10px;
-    margin-bottom: 18px;
-    font-size: 13px;
+@media (max-width: 768px) {
+    .pemilik-wrapper {
+        flex-direction: column;
+    }
+    .pemilik-topbar,
+    .pemilik-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .kos-card-main {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .kos-thumb-wrap {
+        width: 100%;
+        height: 165px;
+    }
+    .kos-actions-col {
+        flex-direction: column;
+    }
+    .kos-secondary-actions {
+        width: 100%;
+    }
+    .kos-form-grid {
+        grid-template-columns: 1fr;
+    }
 }

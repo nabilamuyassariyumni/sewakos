@@ -1,93 +1,93 @@
+/* =========================================
+   GLOBAL & RESET
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #F4F7FF; color: #15336F; }
+a { text-decoration: none; color: inherit; }
 
-.payment-container {
-    max-width: 850px;
-    margin: 50px auto;
-    padding: 20px;
-}
+.payment-container { max-width: 1100px; margin: 0 auto; padding: 24px; }
 
-.payment-header {
-    margin-bottom: 25px;
-}
+/* =========================================
+   BREADCRUMB
+   ========================================= */
+.payment-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #718096; margin-bottom: 16px; }
+.payment-breadcrumb a { color: #2166F3; font-weight: 600; }
+.payment-breadcrumb span { color: #94A3B8; }
 
-.payment-header h1 {
-    color: #15336F;
-    font-size: 28px;
-    font-weight: 700;
-}
+/* =========================================
+   HEADER
+   ========================================= */
+.payment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.payment-header h1 { font-size: 28px; font-weight: 800; color: #15336F; }
+.btn-back { background: white; border: 1px solid #E2E8F0; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #2166F3; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+.btn-back:hover { background: #EFF6FF; }
 
-.payment-header p {
-    color: #718096;
-    margin-top: 8px;
-}
+/* =========================================
+   STEPPER
+   ========================================= */
+.stepper { display: flex; align-items: center; justify-content: space-between; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); margin-bottom: 24px; }
+.step { display: flex; align-items: center; gap: 12px; flex: 1; }
+.step-circle { width: 40px; height: 40px; border-radius: 50%; background: #E2E8F0; color: #94A3B8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0; }
+.step-info strong { display: block; font-size: 14px; font-weight: 700; color: #64748B; }
+.step-info span { display: block; font-size: 12px; color: #94A3B8; }
+.step.active .step-circle { background: #2166F3; color: white; }
+.step.active .step-info strong { color: #2166F3; }
+.step.completed .step-circle { background: #D1FAE5; color: #059669; }
+.step.completed .step-info strong { color: #059669; }
+.step-line { flex: 1; height: 2px; background: #E2E8F0; margin: 0 16px; }
 
-.payment-card {
-    background: #ffffff;
-    border: 1px solid #E2E8F0;
-    border-radius: 16px;
-    padding: 30px;
-}
+/* =========================================
+   PESAN SUKSES
+   ========================================= */
+.payment-success { display: flex; align-items: center; gap: 16px; background: #D1FAE5; border: 1px solid #A7F3D0; padding: 20px; border-radius: 16px; margin-bottom: 20px; }
+.payment-success-icon { width: 48px; height: 48px; background: #059669; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+.payment-success h1 { font-size: 20px; font-weight: 800; color: #065F46; margin-bottom: 4px; }
+.payment-success p { font-size: 13px; color: #047857; }
 
-.payment-card h2 {
-    color: #15336F;
-    font-size: 20px;
-    font-weight: 700;
-    margin-bottom: 20px;
-}
+/* =========================================
+   STATUS BADGE
+   ========================================= */
+.payment-status { display: flex; justify-content: space-between; align-items: center; background: white; padding: 16px 20px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); margin-bottom: 20px; }
+.status-label { font-size: 14px; font-weight: 600; color: #718096; }
+.status-badge { font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 20px; }
+.status-badge.menunggu { background: #FFF3CD; color: #856404; }
+.status-badge.berhasil { background: #D1FAE5; color: #059669; }
+.status-badge.gagal { background: #FEE2E2; color: #DC2626; }
 
-.payment-detail {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 16px 0;
-    border-bottom: 1px solid #E2E8F0;
-}
+/* =========================================
+   CARD RINGKASAN
+   ========================================= */
+.payment-card { background: white; border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); margin-bottom: 20px; }
+.payment-card h2 { font-size: 18px; font-weight: 700; color: #15336F; margin-bottom: 20px; }
 
-.payment-detail span {
-    color: #718096;
-}
+.payment-detail { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #F1F5F9; font-size: 14px; }
+.payment-detail:last-child { border-bottom: none; }
+.payment-detail span { color: #718096; }
+.payment-detail strong { color: #15336F; font-weight: 600; }
 
-.payment-detail strong {
-    color: #15336F;
-    text-align: right;
-}
+.payment-total { display: flex; justify-content: space-between; align-items: center; background: #EFF6FF; padding: 16px; border-radius: 12px; margin: 20px 0; }
+.payment-total span { font-size: 14px; font-weight: 600; color: #15336F; }
+.payment-total h2 { font-size: 24px; font-weight: 800; color: #2166F3; margin: 0; }
 
-.payment-total {
-    background: #F4F7FF;
-    border-radius: 12px;
-    padding: 22px;
-    margin-top: 25px;
-}
+/* =========================================
+   BUTTONS
+   ========================================= */
+.payment-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.btn-pay { flex: 1; min-width: 200px; background: #2166F3; color: white; border: none; padding: 16px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-pay:hover { background: #1554D5; }
+.btn-pay:disabled { background: #CBD5E1; cursor: not-allowed; }
+.btn-secondary { flex: 1; min-width: 200px; background: white; border: 1px solid #E2E8F0; color: #15336F; padding: 16px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; transition: 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-secondary:hover { background: #F8FAFC; }
+.btn-success { background: #059669; color: white; }
+.btn-success:hover { background: #047857; }
 
-.payment-total span {
-    color: #718096;
-}
-
-.payment-total h2 {
-    color: #2166F3;
-    font-size: 26px;
-    margin: 10px 0 0;
-}
-
-.payment-button {
-    width: 100%;
-    padding: 14px;
-    margin-top: 25px;
-    background: #2166F3;
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-weight: 600;
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-@media (max-width: 600px) {
-    .payment-detail {
-        flex-direction: column;
-        gap: 6px;
-    }
-
-    .payment-detail strong {
-        text-align: left;
-    }
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+    .stepper { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .step-line { display: none; }
+    .payment-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .payment-actions { flex-direction: column; }
+    .payment-success { flex-direction: column; text-align: center; }
 }

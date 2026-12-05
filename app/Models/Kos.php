@@ -53,4 +53,11 @@ class Kos extends Model
     {
         return $this->hasMany(Booking::class);
     }
+
+    // Relasi ke user yang memfavoritkan kos ini
+    public function difavoritkanOleh(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(\App\Models\User::class, 'favorit', 'kos_id', 'user_id')
+            ->withTimestamps();
+    }
 }

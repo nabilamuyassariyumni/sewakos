@@ -1,156 +1,162 @@
-{{-- Halaman konfirmasi booking Pencari --}}
 <x-app-layout>
 
-    {{-- CSS khusus halaman konfirmasi --}}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/pencari/konfirmasi-booking.css') }}">
 
-    {{-- Navbar --}}
-    <nav class="konfirmasi-navbar">
-        <a href="{{ route('pencari.kos.index') }}" class="konfirmasi-logo">
-            SewaKos
-        </a>
-
-        <div class="konfirmasi-nav-menu">
-            <a href="{{ route('pencari.kos.index') }}">Beranda</a>
-            <a href="#">Favorit</a>
-            <a href="#">Notifikasi</a>
-        </div>
-
-        <a href="{{ route('profile.edit') }}" class="konfirmasi-profile">
-            {{ Auth::user()->name }}
-        </a>
-    </nav>
+    @include('pencari.components.navbar')
 
     <main class="konfirmasi-container">
 
-        {{-- Pesan berhasil --}}
-        <div class="konfirmasi-success">
-            <div class="konfirmasi-success-icon">✓</div>
-            <div>
-                <h1>Pengajuan Berhasil Dikirim!</h1>
-                <p>
-                    Pengajuan sewa kos kamu sudah tersimpan.
-                    Silakan tunggu konfirmasi dari pemilik kos.
-                </p>
+        {{-- Breadcrumb --}}
+        <div class="konfirmasi-breadcrumb">
+            <a href="{{ route('dashboard.pencari') }}"><i class="fa-solid fa-house"></i> Beranda</a>
+            <span>/</span>
+            <a href="{{ route('pencari.kos.detail', $booking->kos_id) }}">Detail Kos {{ $booking->kos->nama_kos }}</a>
+            <span>/</span>
+            <strong>Konfirmasi Booking</strong>
+        </div>
+
+        {{-- Header --}}
+        <div class="konfirmasi-header">
+            <h1>Status Pengajuan Sewa Kos</h1>
+            <a href="{{ route('dashboard.pencari') }}" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Kembali
+                ke Beranda</a>
+        </div>
+
+        {{-- Stepper --}}
+        <div class="stepper">
+            <div class="step completed">
+                <div class="step-circle"><i class="fa-solid fa-check"></i></div>
+                <div class="step-info">
+                    <strong>Pengajuan Sewa</strong>
+                    <span>Formulir & durasi terisi</span>
+                </div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step {{ $booking->status === 'menunggu' ? 'active' : 'completed' }}">
+                <div class="step-circle">{{ $booking->status === 'menunggu' ? '2' : '✓' }}</div>
+                <div class="step-info">
+                    <strong>Persetujuan Pemilik</strong>
+                    <span>{{ $booking->status === 'menunggu' ? 'Menunggu verifikasi' : 'Disetujui Pemilik' }}</span>
+                </div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step {{ $booking->status === 'disetujui' ? 'active' : '' }}">
+                <div class="step-circle">3</div>
+                <div class="step-info">
+                    <strong>Pembayaran & Check-In</strong>
+                    <span>{{ $booking->status === 'disetujui' ? 'Siap dibayar' : 'Pembayaran aman' }}</span>
+                </div>
             </div>
         </div>
 
-        {{-- Informasi status --}}
-        <section class="konfirmasi-status">
+        {{-- Pesan Sukses --}}
+        @if ($booking->status === 'menunggu')
+            <div class="konfirmasi-success">
+                <div class="konfirmasi-success-icon"><i class="fa-solid fa-check"></i></div>
+                <div>
+                    <h1>Pengajuan Berhasil Dikirim!</h1>
+                    <p>Pengajuan sewa kos kamu sudah tersimpan. Silakan tunggu konfirmasi dari pemilik kos.</p>
+                </div>
+            </div>
+        @elseif ($booking->status === 'disetujui')
+            <div class="konfirmasi-success">
+                <div class="konfirmasi-success-icon"><i class="fa-solid fa-check"></i></div>
+                <div>
+                    <h1>Pengajuan Sewa Disetujui Pemilik!</h1>
+                    <p>Kabar baik! Pemilik kos telah menyetujui permohonan sewa Anda. Silakan lanjutkan ke proses
+                        pembayaran.</p>
+                </div>
+            </div>
+        @endif
+
+        {{-- Status Badge --}}
+        <div class="konfirmasi-status">
             <span class="status-label">Status Pengajuan</span>
-            <span class="status-badge">
-                Menunggu Persetujuan Pemilik
+            <span class="status-badge {{ $booking->status }}">
+                {{ $booking->status === 'menunggu' ? 'Menunggu Persetujuan Pemilik' : ($booking->status === 'disetujui' ? 'Disetujui - Siap Bayar' : 'Ditolak') }}
             </span>
-        </section>
+        </div>
 
-        {{-- Ringkasan booking --}}
+        {{-- Card Ringkasan --}}
         <section class="konfirmasi-card">
-
             <h2>Ringkasan Pengajuan Sewa</h2>
 
+            {{-- Info Kos --}}
             <div class="konfirmasi-kos">
-
-                {{-- Foto kos --}}
-                @if ($booking->kos && $booking->kos->foto)
+                @if ($booking->kos->foto)
                     <img src="{{ asset('storage/' . $booking->kos->foto) }}" alt="{{ $booking->kos->nama_kos }}"
                         class="konfirmasi-kos-image">
                 @else
-                    <div class="konfirmasi-kos-placeholder">
-                        Foto kos belum tersedia
-                    </div>
+                    <div class="konfirmasi-kos-placeholder">Foto belum tersedia</div>
                 @endif
-
-                {{-- Informasi kos --}}
                 <div class="konfirmasi-kos-info">
-                    <span class="konfirmasi-category">
-                        {{ $booking->kos->kategori ?? 'Kategori kos' }}
-                    </span>
-
-                    <h3>{{ $booking->kos->nama_kos ?? 'Kos tidak ditemukan' }}</h3>
-
-                    <p>{{ $booking->kos->alamat ?? '-' }}</p>
-
-                    <strong>
-                        Rp{{ number_format($booking->kos->harga ?? 0, 0, ',', '.') }}
-                        / bulan
-                    </strong>
+                    <span class="konfirmasi-category">{{ $booking->kos->kategori }}</span>
+                    <h3>{{ $booking->kos->nama_kos }}</h3>
+                    <p><i class="fa-solid fa-location-dot"></i> {{ $booking->kos->alamat }}</p>
+                    <strong>Rp {{ number_format($booking->kos->harga, 0, ',', '.') }} / bulan</strong>
                 </div>
-
             </div>
 
             <div class="konfirmasi-divider"></div>
 
-            {{-- Detail booking --}}
+            {{-- Detail Booking --}}
             <div class="konfirmasi-details">
-
                 <div class="konfirmasi-detail-row">
                     <span>Nomor Booking</span>
                     <strong>#{{ $booking->id }}</strong>
                 </div>
-
                 <div class="konfirmasi-detail-row">
                     <span>Nama Pencari</span>
-                    <strong>{{ $booking->pencari->name ?? Auth::user()->name }}</strong>
+                    <strong>{{ $booking->pencari->name }}</strong>
                 </div>
-
                 <div class="konfirmasi-detail-row">
                     <span>Nama Pemilik</span>
-                    <strong>{{ $booking->pemilik->name ?? '-' }}</strong>
+                    <strong>{{ $booking->pemilik->name }}</strong>
                 </div>
-
                 <div class="konfirmasi-detail-row">
                     <span>Tanggal Mulai Sewa</span>
-                    <strong>
-                        {{ $booking->tanggal_mulai->format('d M Y') }}
-                    </strong>
+                    <strong>{{ $booking->tanggal_mulai->format('d M Y') }}</strong>
                 </div>
-
                 <div class="konfirmasi-detail-row">
                     <span>Durasi Sewa</span>
                     <strong>{{ $booking->durasi_bulan }} Bulan</strong>
                 </div>
-
                 <div class="konfirmasi-detail-row">
                     <span>Catatan</span>
                     <strong>{{ $booking->catatan ?: 'Tidak ada catatan' }}</strong>
                 </div>
-
             </div>
 
             <div class="konfirmasi-divider"></div>
 
-            {{-- Total pembayaran --}}
+            {{-- Total --}}
             <div class="konfirmasi-total">
                 <span>Total Biaya Sewa</span>
-                <strong>
-                    Rp{{ number_format($booking->total_harga, 0, ',', '.') }}
-                </strong>
+                <strong>Rp {{ number_format($booking->total_harga, 0, ',', '.') }}</strong>
             </div>
 
             <p class="konfirmasi-note">
-                Pembayaran belum dilakukan. Silakan menunggu persetujuan
-                pemilik kos sebelum melanjutkan ke tahap pembayaran.
+                @if ($booking->status === 'menunggu')
+                    Pembayaran belum dilakukan. Silakan menunggu persetujuan pemilik kos sebelum melanjutkan ke tahap
+                    pembayaran.
+                @elseif ($booking->status === 'disetujui')
+                    Kamar siap dikunci. Selesaikan pembayaran sebelum batas waktu berakhir untuk konfirmasi instan.
+                @endif
             </p>
-
         </section>
 
-        {{-- Tombol navigasi --}}
+        {{-- Tombol Aksi --}}
         <div class="konfirmasi-actions">
-            <!-- TAMBAHKAN TOMBOL INI -->
             @if ($booking->status === 'disetujui')
-                <a href="{{ route('pencari.booking.pembayaran', $booking->id) }}" class="btn-kembali"
-                    style="background-color: #007bff; color: white; margin-bottom: 10px; display: block; text-align: center;">
-                    Lanjut ke Pembayaran
+                <a href="{{ route('pencari.booking.pembayaran', $booking->id) }}" class="btn-primary">
+                    <i class="fa-solid fa-credit-card"></i> Lanjut ke Pembayaran
                 </a>
             @endif
-
-            <a href="{{ route('pencari.kos.index') }}" class="btn-kembali">
-                Kembali ke Beranda
+            <a href="{{ route('pencari.booking.index') }}" class="btn-secondary">
+                <i class="fa-solid fa-receipt"></i> Lihat Riwayat Booking
             </a>
-        </div>
-
-        <div class="konfirmasi-actions">
-            <a href="{{ route('pencari.kos.index') }}" class="btn-kembali">
+            <a href="{{ route('pencari.kos.index') }}" class="btn-secondary">
                 Kembali ke Beranda
             </a>
         </div>

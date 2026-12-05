@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AdminTransaksiController;
 use App\Http\Controllers\PemilikDashboardController;
+use App\Http\Controllers\FavoritController;
+use App\Http\Controllers\PencariDashboardController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -42,7 +44,21 @@ Route::middleware('auth')->group(function () {
     // ROUTE PENCARI
     // ==============================
 
-    Route::get('/pencari/kos/rekomendasi', [KosController::class, 'rekomendasi'])
+    // Dashboard pencari
+    Route::get('/dashboard/pencari', function () {
+        if (Auth::user()->role !== 'pencari') {
+            return redirect()->route('dashboard');
+        }
+        return redirect()->route('pencari.kos.index');
+    })->name('dashboard.pencari');
+
+    // Halaman pencarian kos
+    Route::get('/pencari/kos', [PencariDashboardController::class, 'index'])
+        ->middleware('role:pencari')
+        ->name('pencari.kos.index');
+
+    // Rekomendasi pencarian kos
+    Route::get('/pencari/kos/rekomendasi', [PencariDashboardController::class, 'rekomendasi'])
         ->middleware('role:pencari')
         ->name('pencari.kos.rekomendasi');
 
@@ -52,27 +68,40 @@ Route::middleware('auth')->group(function () {
         ->whereNumber('id')
         ->name('pencari.kos.detail');
 
-    // Dashboard pencari
-    Route::get('/dashboard/pencari', function () {
+    // ==========================================
+    // ROUTE BOOKING (URUTAN PENTING!)
+    // ==========================================
 
-        if (Auth::user()->role !== 'pencari') {
-            return redirect()->route('dashboard');
-        }
-
-        return redirect()->route('pencari.kos.index');
-    })->name('dashboard.pencari');
-
-    // Pencarian kos
-    Route::get('/pencari/kos', [KosController::class, 'cari'])
+    // 1. Halaman Formulir Pengajuan Sewa (CREATE) - HARUS DI ATAS
+    Route::get('/pencari/booking/create/{kos}', [BookingController::class, 'create'])
         ->middleware('role:pencari')
-        ->name('pencari.kos.index');
+        ->name('pencari.booking.create');
 
-
-    // Halaman pembayaran booking
+    // 2. Halaman Pembayaran Booking
     Route::get('/pencari/booking/{booking}/pembayaran', [PaymentController::class, 'proses'])
         ->middleware('role:pencari')
         ->whereNumber('booking')
         ->name('pencari.booking.pembayaran');
+
+    // 3. Menampilkan konfirmasi booking (SHOW)
+    Route::get('/pencari/booking/{id}', [BookingController::class, 'show'])
+        ->middleware('role:pencari')
+        ->whereNumber('id')
+        ->name('pencari.booking.show');
+
+    // 4. Menampilkan riwayat booking Pencari (INDEX)
+    Route::get('/pencari/booking', [BookingController::class, 'index'])
+        ->middleware('role:pencari')
+        ->name('pencari.booking.index');
+
+    // 5. Menyimpan pengajuan booking (STORE)
+    Route::post('/pencari/kos/{id}/booking', [BookingController::class, 'store'])
+        ->middleware('role:pencari')
+        ->name('pencari.booking.store');
+
+    // Fitur Favorit
+    Route::get('/pencari/favorit', [FavoritController::class, 'index'])->name('pencari.favorit.index');
+    Route::post('/pencari/favorit/{kos}', [FavoritController::class, 'toggle'])->name('pencari.favorit.toggle');
 
 
 
@@ -126,7 +155,7 @@ Route::middleware('auth')->group(function () {
                 ->name('booking.terima');
 
             // Menolak pengajuan booking
-            Route::post('/booking/{id}/tolak', [BookingController::class, 'tolak'])
+            Route::patch('/booking/{id}/tolak', [BookingController::class, 'tolak'])
                 ->name('booking.tolak');
         });
 
@@ -168,6 +197,11 @@ Route::middleware('auth')->group(function () {
             Route::patch('/kos/{id}/verifikasi', [AdminVerifikasiKosController::class, 'update'])
                 ->whereNumber('id')
                 ->name('kos.update');
+
+            // Halaman detail kos tersendiri untuk Admin
+            Route::get('/kos/{id}/detail', [AdminVerifikasiKosController::class, 'detail'])
+                ->whereNumber('id')
+                ->name('kos.detail');
 
             // Manajemen Pengguna
             Route::get('/user', [AdminUserController::class, 'index'])->name('user.index');

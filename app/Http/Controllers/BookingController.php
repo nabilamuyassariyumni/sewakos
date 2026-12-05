@@ -156,6 +156,26 @@ class BookingController extends Controller
             ->with('success', 'Pengajuan booking berhasil ditolak.');
     }
 
+    /**
+     * Menampilkan halaman formulir pengajuan sewa.
+     */
+    public function create(Request $request, Kos $kos)
+    {
+        if ($kos->status_verifikasi !== 'disetujui' || !$kos->tersedia) {
+            return redirect()->route('pencari.kos.detail', $kos->id)
+                ->with('error', 'Kos ini belum tersedia untuk disewa.');
+        }
+        if ($kos->user_id == Auth::id()) {
+            return redirect()->route('pencari.kos.detail', $kos->id)
+                ->with('error', 'Anda tidak dapat menyewa kos milik sendiri.');
+        }
+
+        $durasi = $request->query('durasi_bulan', 1);
+        $tanggal = $request->query('tanggal_mulai', date('Y-m-d'));
+
+        return view('pencari.booking.create', compact('kos', 'durasi', 'tanggal'));
+    }
+
 
     /**
      * Menampilkan halaman pembayaran booking.

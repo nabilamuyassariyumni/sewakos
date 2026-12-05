@@ -1,0 +1,145 @@
+/* =========================================
+   GLOBAL & RESET (Untuk Halaman Favorit)
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+body { background-color: #F8FAFC; color: #1E293B; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+input, select, textarea { font-family: inherit; }
+
+/* Container Utama (Sama seperti Dashboard) */
+.sewa-container { max-width: 1300px; margin: 0 auto; padding: 24px; }
+
+/* =========================================
+   BREADCRUMB & HEADER FAVORIT
+   ========================================= */
+.breadcrumb-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: #64748B;
+}
+.breadcrumb { display: flex; gap: 8px; align-items: center; }
+.breadcrumb a { color: #2563EB; text-decoration: none; font-weight: 600; }
+.breadcrumb span { color: #94A3B8; }
+.profile-top { display: flex; align-items: center; gap: 8px; background: white; padding: 6px 16px; border-radius: 50px; border: 1px solid #E2E8F0; font-weight: 600; font-size: 12px; color: #1E293B; }
+.avatar-initial { width: 24px; height: 24px; background: #2563EB; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+
+.favorit-header { margin-bottom: 24px; }
+.badge-tersimpan { display: inline-block; background: #EFF6FF; color: #2563EB; font-size: 11px; font-weight: 700; padding: 6px 12px; border-radius: 20px; margin-bottom: 12px; }
+.favorit-header h1 { font-size: 28px; font-weight: 800; color: #1E293B; }
+
+/* =========================================
+   GRID KOS FAVORIT (Card Modern)
+   ========================================= */
+.listing-grid-modern { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+
+.kos-card-modern { background: white; border-radius: 16px; overflow: hidden; border: 1px solid #E2E8F0; transition: 0.2s; display: flex; flex-direction: column; }
+.kos-card-modern:hover { box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); transform: translateY(-2px); }
+
+.card-image { position: relative; height: 180px; overflow: hidden; }
+.card-image img { width: 100%; height: 100%; object-fit: cover; }
+.no-image { width: 100%; height: 100%; background: #F1F5F9; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #CBD5E1; }
+
+.badges-top-left { position: absolute; top: 12px; left: 12px; display: flex; flex-direction: column; gap: 6px; }
+.badge-rekomendasi { background: #2563EB; color: white; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 4px; }
+.badge-kategori { background: #FCE7F3; color: #DB2777; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 4px; }
+
+.favorite-form { position: absolute; top: 12px; right: 12px; }
+.btn-heart { background: white; border: none; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: 0.2s; }
+.btn-heart:hover { transform: scale(1.1); }
+
+.badge-status-bottom { position: absolute; bottom: 12px; left: 12px; }
+.status-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; font-weight: 700; padding: 6px 10px; border-radius: 20px; backdrop-filter: blur(4px); }
+.status-pill.available { background: rgba(220, 252, 231, 0.95); color: #15803D; }
+.status-pill.unavailable { background: rgba(254, 226, 226, 0.95); color: #B91C1C; }
+.status-pill i { font-size: 6px; }
+
+.card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+.card-title-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+.card-title-row h3 { font-size: 16px; font-weight: 800; color: #1E293B; flex: 1; }
+.rating { background: #FFFBEB; color: #B45309; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 12px; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.rating i { color: #F59E0B; font-size: 10px; }
+
+.address { font-size: 12px; color: #64748B; display: flex; align-items: flex-start; gap: 6px; margin-bottom: 12px; }
+.address i { margin-top: 3px; }
+
+.facility-icons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.facility-icons span { background: #F8FAFC; color: #475569; font-size: 10px; font-weight: 600; padding: 4px 8px; border-radius: 4px; display: flex; align-items: center; gap: 4px; border: 1px solid #E2E8F0; }
+
+.price-info-box { display: flex; justify-content: space-between; align-items: center; background: #F8FAFC; padding: 12px; border-radius: 12px; margin: 16px 0; border: 1px solid #F1F5F9; }
+.price-left small { display: block; font-size: 10px; color: #64748B; margin-bottom: 2px; }
+.price-left strong { font-size: 16px; font-weight: 800; color: #1E293B; }
+.price-left strong small { font-size: 11px; font-weight: 600; color: #64748B; }
+.badge-bebas { font-size: 10px; font-weight: 700; color: #059669; background: #D1FAE5; padding: 4px 8px; border-radius: 6px; }
+
+.card-footer-actions { display: flex; gap: 8px; margin-top: auto; }
+.btn-detail-modern { flex: 1; text-align: center; background: #EFF6FF; color: #2563EB; font-size: 12px; font-weight: 700; padding: 10px; border-radius: 8px; text-decoration: none; transition: 0.2s; }
+.btn-detail-modern:hover { background: #DBEAFE; }
+.btn-ajukan { flex: 1; text-align: center; background: #2563EB; color: white; font-size: 12px; font-weight: 700; padding: 10px; border-radius: 8px; text-decoration: none; transition: 0.2s; }
+.btn-ajukan:hover { background: #1D4ED8; }
+.btn-waiting { flex: 1; text-align: center; background: #64748B; color: white; font-size: 12px; font-weight: 700; padding: 10px; border-radius: 8px; border: none; cursor: not-allowed; display: flex; align-items: center; justify-content: center; gap: 6px; }
+
+/* Empty State */
+.empty-state { grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: white; border-radius: 16px; border: 1px dashed #CBD5E1; }
+.empty-state i { font-size: 48px; color: #CBD5E1; margin-bottom: 16px; }
+.empty-state h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.empty-state p { color: #64748B; font-size: 14px; margin-bottom: 24px; }
+.empty-state .btn-primary { background: #2563EB; color: white; padding: 10px 20px; border-radius: 8px; font-weight: 600; text-decoration: none; }
+
+/* =========================================
+   REKOMENDASI SECTION
+   ========================================= */
+.rekomendasi-section { margin-top: 48px; padding-top: 32px; border-top: 1px solid #E2E8F0; }
+.rekomendasi-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 20px; }
+.rekomendasi-header h2 { font-size: 20px; font-weight: 800; color: #1E293B; margin-bottom: 4px; }
+.rekomendasi-header p { font-size: 13px; color: #64748B; }
+.link-semua { font-size: 13px; font-weight: 700; color: #2563EB; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+.link-semua:hover { text-decoration: underline; }
+
+.rekomendasi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.rekomendasi-card { display: flex; background: white; border: 1px solid #E2E8F0; border-radius: 16px; overflow: hidden; height: 140px; }
+.rek-image { width: 140px; position: relative; flex-shrink: 0; }
+.rek-image img { width: 100%; height: 100%; object-fit: cover; }
+.badge-kategori-small { position: absolute; top: 8px; left: 8px; background: #2563EB; color: white; font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+.rek-content { padding: 12px 16px; flex: 1; display: flex; flex-direction: column; }
+.rek-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.status-sisa { font-size: 10px; font-weight: 700; color: #059669; display: flex; align-items: center; gap: 4px; }
+.status-sisa i { font-size: 6px; }
+.rating-small { font-size: 10px; font-weight: 700; color: #B45309; display: flex; align-items: center; gap: 4px; }
+.rating-small i { color: #F59E0B; }
+.rek-content h3 { font-size: 14px; font-weight: 800; color: #1E293B; margin-bottom: 4px; }
+.rek-content .address { font-size: 11px; color: #64748B; margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 1; line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.rek-footer { margin-top: auto; display: flex; justify-content: space-between; align-items: center; }
+.rek-footer strong { font-size: 14px; font-weight: 800; color: #1E293B; }
+.rek-footer strong small { font-size: 10px; font-weight: 600; color: #64748B; }
+.btn-simpan { background: none; border: none; color: #2563EB; font-size: 12px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 6px 10px; border-radius: 6px; transition: 0.2s; }
+.btn-simpan:hover { background: #EFF6FF; }
+
+/* =========================================
+   FOOTER (Sama seperti Dashboard)
+   ========================================= */
+.main-footer { background: white; border-top: 1px solid #E2E8F0; padding: 48px 24px 24px; margin-top: 48px; border-radius: 24px 24px 0 0; }
+.footer-grid { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 32px; margin-bottom: 32px; }
+.footer-logo { font-size: 20px; font-weight: 800; color: #2563EB; display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.footer-col p { font-size: 13px; color: #64748B; line-height: 1.6; margin-bottom: 8px; }
+.footer-col h4 { font-size: 14px; font-weight: 800; color: #1E293B; margin-bottom: 16px; }
+.footer-col a { display: block; font-size: 13px; color: #64748B; margin-bottom: 10px; }
+.footer-col a:hover { color: #2563EB; }
+.footer-bottom { max-width: 1300px; margin: 0 auto; padding-top: 24px; border-top: 1px solid #F1F5F9; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #94A3B8; }
+.footer-links a { margin-left: 16px; }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 1024px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+    .rekomendasi-grid { grid-template-columns: 1fr; }
+    .rekomendasi-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+}

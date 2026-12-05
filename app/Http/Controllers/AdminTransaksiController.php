@@ -3,50 +3,58 @@
 namespace App\Http\Controllers;
 
 use App\Models\Booking;
+use App\Models\Kos;
 use Illuminate\Http\Request;
 
 class AdminTransaksiController extends Controller
 {
+    // Menampilkan halaman riwayat transaksi pembayaran dengan statistik, filter status, dan pencarian
     public function index(Request $request)
     {
-        $status = $request->query('status');
-        $keyword = $request->query('keyword');
+        // Hitung jumlah kos menunggu verifikasi untuk badge sidebar
+        $kosMenunggu = Kos::where('status_verifikasi', 'menunggu')->count();
 
-        $query = Booking::with(['kos', 'pencari', 'pemilik'])
-            ->whereNotNull('midtrans_order_id'); // Hanya booking yang sudah masuk Midtrans
+        // Hitung statistik ringkasan transaksi di seluruh platform
+        $totalTransaksi = Booking::count();
+        $transaksiBerhasil = Booking::whereIn('status_pembayaran', ['berhasil', 'lunas', 'settlement', 'capture'])->count();
+        $totalPendapatan = Booking::whereIn('status_pembayaran', ['berhasil', 'lunas', 'settlement', 'capture'])->sum('total_harga');
 
-        // Filter berdasarkan status pembayaran
-        if (in_array($status, ['belum_ada', 'menunggu_pembayaran', 'berhasil', 'gagal', 'kedaluwarsa'])) {
-            $query->where('status_pembayaran', $status);
+        $query = Booking::with(['kos.pemilik', 'pencari'])->latest();
+
+        // Filter berdasarkan tab status pembayaran
+        $status = $request->input('status', 'semua');
+        if ($status === 'lunas' || $status === 'berhasil') {
+            $query->whereIn('status_pembayaran', ['berhasil', 'lunas', 'settlement', 'capture']);
+        } elseif ($status === 'menunggu') {
+            $query->whereIn('status_pembayaran', ['menunggu_pembayaran', 'menunggu', 'pending']);
+        } elseif ($status === 'gagal') {
+            $query->whereIn('status_pembayaran', ['gagal', 'kedaluwarsa', 'expire', 'deny', 'cancel']);
         }
 
-        // Pencarian berdasarkan order_id / nama pencari / nama kos
-        if ($keyword) {
-            $query->where(function ($q) use ($keyword) {
-                $q->where('midtrans_order_id', 'like', "%{$keyword}%")
-                    ->orWhereHas('pencari', function ($sub) use ($keyword) {
-                        $sub->where('name', 'like', "%{$keyword}%");
+        // Filter kata kunci berdasarkan order_id, nama kos, atau nama pencari
+        $cari = $request->input('cari', $request->input('q', ''));
+        if (!empty($cari)) {
+            $query->where(function ($q) use ($cari) {
+                $q->where('order_id', 'like', "%{$cari}%")
+                    ->orWhereHas('kos', function ($subKos) use ($cari) {
+                        $subKos->where('nama_kos', 'like', "%{$cari}%");
                     })
-                    ->orWhereHas('kos', function ($sub) use ($keyword) {
-                        $sub->where('nama_kos', 'like', "%{$keyword}%");
+                    ->orWhereHas('pencari', function ($subPencari) use ($cari) {
+                        $subPencari->where('name', 'like', "%{$cari}%");
                     });
             });
         }
 
-        $transaksi = $query->latest()->paginate(10)->withQueryString();
-
-        // Hitung statistik untuk card ringkasan
-        $totalTransaksi = Booking::whereNotNull('midtrans_order_id')->count();
-        $totalBerhasil = Booking::where('status_pembayaran', 'berhasil')->count();
-        $totalPendapatan = Booking::where('status_pembayaran', 'berhasil')->sum('total_harga');
+        $transaksiList = $query->paginate(10)->withQueryString();
 
         return view('admin.transaksi.index', compact(
-            'transaksi',
-            'status',
-            'keyword',
+            'transaksiList',
+            'kosMenunggu',
             'totalTransaksi',
-            'totalBerhasil',
-            'totalPendapatan'
+            'transaksiBerhasil',
+            'totalPendapatan',
+            'status',
+            'cari'
         ));
     }
 }

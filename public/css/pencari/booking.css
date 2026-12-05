@@ -1,0 +1,104 @@
+/* =========================================
+   GLOBAL & RESET
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #F4F7FF; color: #15336F; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+
+/* =========================================
+   CONTAINER
+   ========================================= */
+.booking-container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+/* =========================================
+   BREADCRUMB
+   ========================================= */
+.booking-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #718096; margin-bottom: 16px; }
+.booking-breadcrumb a { color: #2166F3; font-weight: 600; }
+.booking-breadcrumb strong { color: #15336F; }
+
+/* =========================================
+   HEADER
+   ========================================= */
+.booking-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.booking-header h1 { font-size: 28px; font-weight: 800; color: #15336F; }
+.btn-back { background: white; border: 1px solid #E2E8F0; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #2166F3; display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+.btn-back:hover { background: #EFF6FF; }
+
+/* =========================================
+   STEPPER
+   ========================================= */
+.stepper { display: flex; align-items: center; justify-content: space-between; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); margin-bottom: 24px; }
+.step { display: flex; align-items: center; gap: 12px; flex: 1; }
+.step-circle { width: 40px; height: 40px; border-radius: 50%; background: #E2E8F0; color: #94A3B8; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px; flex-shrink: 0; }
+.step-info strong { display: block; font-size: 14px; font-weight: 700; color: #64748B; }
+.step-info span { display: block; font-size: 12px; color: #94A3B8; }
+.step.active .step-circle { background: #2166F3; color: white; }
+.step.active .step-info strong { color: #2166F3; }
+.step-line { flex: 1; height: 2px; background: #E2E8F0; margin: 0 16px; }
+
+/* =========================================
+   LAYOUT 2 KOLOM
+   ========================================= */
+.booking-layout { display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+
+/* =========================================
+   CARD FORM
+   ========================================= */
+.booking-card { background: white; border-radius: 16px; padding: 28px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+.booking-card h2 { font-size: 18px; font-weight: 700; color: #15336F; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid #E2E8F0; }
+
+.form-section { margin-bottom: 24px; }
+.form-section h3 { font-size: 14px; font-weight: 700; color: #15336F; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+.form-section h3 i { color: #2166F3; }
+
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 12px; font-weight: 600; color: #15336F; }
+.form-group input, .form-group select { padding: 12px; border: 1px solid #E2E8F0; border-radius: 8px; font-size: 14px; color: #15336F; outline: none; transition: 0.2s; background: white; }
+.form-group input:focus, .form-group select:focus { border-color: #2166F3; box-shadow: 0 0 0 3px rgba(33, 102, 243, 0.1); }
+.form-group input[readonly] { background: #F8FAFC; color: #64748B; cursor: not-allowed; }
+
+.form-actions { margin-top: 24px; padding-top: 24px; border-top: 1px solid #E2E8F0; }
+.btn-submit { width: 100%; background: #2166F3; color: white; border: none; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; box-shadow: 0 4px 12px rgba(33, 102, 243, 0.2); }
+.btn-submit:hover { background: #1554D5; }
+
+/* =========================================
+   SIDEBAR RINGKASAN
+   ========================================= */
+.booking-sidebar { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 90px; }
+
+.summary-card { background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+.summary-image { position: relative; height: 160px; }
+.summary-image img { width: 100%; height: 100%; object-fit: cover; }
+.summary-image .img-placeholder { height: 100%; background: #DCE9FF; display: flex; align-items: center; justify-content: center; font-size: 40px; color: #94A3B8; }
+.badge-kategori { position: absolute; top: 12px; left: 12px; background: #2166F3; color: white; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+.summary-content { padding: 16px; }
+.summary-content h3 { font-size: 16px; font-weight: 700; color: #15336F; margin-bottom: 4px; }
+.summary-content .address { font-size: 12px; color: #718096; display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+.summary-content .address i { color: #2166F3; }
+.summary-price small { display: block; font-size: 11px; color: #718096; }
+.summary-price strong { font-size: 18px; font-weight: 800; color: #2166F3; }
+.summary-price strong small { font-size: 12px; color: #718096; font-weight: 500; }
+
+.total-card { background: white; border-radius: 16px; padding: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+.total-card h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; color: #15336F; }
+.total-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-top: 1px dashed #E2E8F0; border-bottom: 1px dashed #E2E8F0; margin-bottom: 12px; }
+.total-row span { font-size: 13px; color: #718096; }
+.total-row strong { font-size: 22px; font-weight: 800; color: #2166F3; }
+.note { font-size: 11px; color: #94A3B8; line-height: 1.5; }
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 1024px) {
+    .booking-layout { grid-template-columns: 1fr; }
+    .booking-sidebar { position: static; }
+}
+@media (max-width: 768px) {
+    .stepper { flex-direction: column; gap: 16px; align-items: flex-start; }
+    .step-line { display: none; }
+    .form-grid-2 { grid-template-columns: 1fr; }
+    .booking-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+}

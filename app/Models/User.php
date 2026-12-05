@@ -49,4 +49,11 @@ class User extends Authenticatable
     {
         return $this->hasMany(Kos::class, 'user_id');
     }
+
+    // Relasi ke kos yang difavoritkan oleh Pencari
+    public function favorit(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Kos::class, 'favorit', 'user_id', 'kos_id')
+            ->withTimestamps();
+    }
 }

@@ -16,13 +16,37 @@ use App\Models\User;
 class KosController extends Controller
 {
     // Menampilkan kos milik pemilik yang sedang login
-    public function index()
+    public function index(Request $request)
     {
-        $kos = Kos::where('user_id', Auth::id())
-            ->latest()
-            ->get();
+        $baseQuery = Kos::where('user_id', Auth::id());
 
-        return view('pemilik.kos.index', compact('kos'));
+        $semuaCount = (clone $baseQuery)->count();
+        $terverifikasiCount = (clone $baseQuery)->where('status_verifikasi', 'disetujui')->count();
+        $menungguVerifCount = (clone $baseQuery)->where('status_verifikasi', 'menunggu')->count();
+
+        $query = (clone $baseQuery)->latest();
+
+        $status = $request->input('status', 'semua');
+        if (in_array($status, ['disetujui', 'menunggu', 'ditolak'], true)) {
+            $query->where('status_verifikasi', $status);
+        }
+
+        if ($request->filled('cari')) {
+            $cari = $request->input('cari');
+            $query->where(function ($q) use ($cari) {
+                $q->where('nama_kos', 'like', "%{$cari}%")
+                    ->orWhere('alamat', 'like', "%{$cari}%");
+            });
+        }
+
+        $kos = $query->paginate(6)->withQueryString();
+
+        return view('pemilik.kos.index', compact(
+            'kos',
+            'semuaCount',
+            'terverifikasiCount',
+            'menungguVerifCount'
+        ));
     }
 
     // Menampilkan rekomendasi pencarian kos
@@ -76,15 +100,11 @@ class KosController extends Controller
             $query->where('kategori', $request->kategori);
         }
 
-        // Filter fasilitas
-        if ($request->filled('fasilitas')) {
-            $fasilitas = $request->fasilitas;
-
-            $query->where(
-                'fasilitas',
-                'like',
-                "%{$fasilitas}%"
-            );
+        // Filter Fasilitas (Multiple)
+        if ($request->filled('fasilitas') && is_array($request->fasilitas)) {
+            foreach ($request->fasilitas as $fas) {
+                $query->where('fasilitas', 'like', "%{$fas}%");
+            }
         }
 
         // Filter kos yang masih tersedia

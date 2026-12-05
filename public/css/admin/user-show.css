@@ -1,0 +1,293 @@
+/* Reset dasar dan tipografi */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.admin-body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F4F7FB;
+    color: #111827;
+}
+
+/* Layout fleksibel sidebar + konten utama */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-main-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar bagian atas */
+.admin-topbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.admin-search-box {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+}
+
+.admin-search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+    font-size: 12.5px;
+}
+
+.admin-search-box input {
+    width: 100%;
+    padding: 8px 14px 8px 34px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 12.5px;
+    background-color: #F9FAFB;
+    color: #111827;
+}
+
+.admin-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-date-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #6B7280;
+}
+
+.admin-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #F3F4F6;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Area konten utama */
+.admin-content {
+    padding: 24px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.user-detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.user-detail-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.user-detail-header p {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+.btn-kembali-user {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: #FFFFFF;
+    color: #374151;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-kembali-user:hover {
+    background-color: #F9FAFB;
+    color: #111827;
+}
+
+/* Kartu profil utama pengguna */
+.user-profile-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.user-profile-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.user-big-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #EFF6FF;
+    color: #0052CC;
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.user-profile-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.role-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.role-badge.is-pemilik {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.role-badge.is-pencari {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.role-badge.is-admin {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.role-badge.is-default {
+    background-color: #F3F4F6;
+    color: #374151;
+}
+
+.user-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.user-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.user-info-label {
+    font-size: 11.5px;
+    color: #6B7280;
+}
+
+.user-info-val {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Kartu aktivitas terkait (kos atau booking) */
+.user-activity-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 18px 22px;
+}
+
+.user-activity-card h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.activity-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.activity-table th {
+    background-color: #EEF2FF;
+    color: #1E3A8A;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    padding: 10px 12px;
+}
+
+.activity-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #F3F4F6;
+    font-size: 12.5px;
+    color: #1F2937;
+}
+
+.activity-link {
+    color: #0052CC;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 12px;
+}
+
+.activity-empty {
+    font-size: 12.5px;
+    color: #6B7280;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+    .admin-topbar,
+    .admin-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .user-info-grid {
+        grid-template-columns: 1fr;
+    }
+}

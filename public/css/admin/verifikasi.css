@@ -1,84 +1,416 @@
+/* Reset dasar dan pengaturan tipografi */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
 }
 
-body {
-    background: #F4F7FF;
-    color: #15336F;
-    padding: 35px;
+.admin-body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F4F7FB;
+    color: #111827;
 }
 
-.container {
-    max-width: 1200px;
-    margin: auto;
+/* Struktur layout fleksibel sidebar + konten utama */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
 }
 
-h1 {
-    margin-bottom: 8px;
+.admin-main-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
 }
 
-.subtitle {
-    color: #718096;
-    margin-bottom: 25px;
+/* Topbar bagian atas */
+.admin-topbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
 }
 
-.table-container {
-    background: white;
-    padding: 24px;
-    border-radius: 12px;
-    overflow-x: auto;
-    border: 1px solid #E2E8F0;
+.admin-search-box {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
 }
 
-table {
+.admin-search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+    font-size: 12.5px;
+}
+
+.admin-search-box input {
     width: 100%;
-    border-collapse: collapse;
+    padding: 8px 14px 8px 34px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 12.5px;
+    background-color: #F9FAFB;
+    color: #111827;
 }
 
-th, td {
-    padding: 14px;
-    text-align: left;
-    border-bottom: 1px solid #E2E8F0;
-    font-size: 14px;
+.admin-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-th {
-    background: #DCE9FF;
-    color: #15336F;
-}
-
-.status {
-    background: #FFF3CD;
-    color: #856404;
-    padding: 6px 10px;
-    border-radius: 20px;
+.admin-date-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 12px;
-    font-weight: 600;
+    color: #6B7280;
 }
 
-.btn-detail {
-    display: inline-block;
-    background: #2166F3;
-    color: white;
-    padding: 8px 13px;
-    border-radius: 6px;
+.admin-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #F3F4F6;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
     font-size: 13px;
 }
 
-.btn-detail:hover {
-    background: #15336F;
+/* Area konten halaman */
+.admin-content {
+    padding: 24px 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
 }
 
-.empty {
+.verif-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.verif-header p {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+/* Toolbar pencarian & filter */
+.verif-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.verif-search-input {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 420px;
+}
+
+.verif-search-input i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+    font-size: 12.5px;
+}
+
+.verif-search-input input {
+    width: 100%;
+    padding: 9px 14px 9px 35px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 9px;
+    font-size: 12.5px;
+    color: #111827;
+}
+
+.verif-filter-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.verif-select-box {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 9px;
+    padding: 0 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #6B7280;
+}
+
+.verif-select-box select {
+    border: none;
+    background: transparent;
+    padding: 9px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+    cursor: pointer;
+}
+
+.verif-select-box select:focus {
+    outline: none;
+}
+
+.btn-reset-filter {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    color: #4B5563;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 12.5px;
+}
+
+.btn-reset-filter:hover {
+    border-color: #CBD5E1;
+    color: #111827;
+}
+
+/* Kartu tabel utama */
+.verif-table-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 12px 18px 18px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.verif-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.verif-table th {
+    text-align: left;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #9CA3AF;
+    letter-spacing: 0.04em;
+    padding: 12px 10px;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.verif-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid #F3F4F6;
+    font-size: 12.5px;
+    color: #1F2937;
+    vertical-align: middle;
+}
+
+.verif-no {
+    color: #9CA3AF;
+    font-weight: 600;
+    width: 46px;
+}
+
+.verif-kos-name {
+    font-weight: 700;
+    color: #111827;
+    font-size: 13px;
+}
+
+.verif-pemilik-name {
+    font-weight: 600;
+    color: #1F2937;
+    max-width: 150px;
+}
+
+.verif-alamat {
+    font-size: 11.5px;
+    color: #6B7280;
+    max-width: 185px;
+    line-height: 1.35;
+}
+
+/* Badge kategori */
+.kat-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.kat-badge.is-putri {
+    background-color: #FCE7F3;
+    color: #BE185D;
+}
+
+.kat-badge.is-putra {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.kat-badge.is-campur {
+    background-color: #F3E8FF;
+    color: #7E22CE;
+}
+
+.kat-badge.is-default {
+    background-color: #F3F4F6;
+    color: #374151;
+}
+
+/* Badge status dengan titik */
+.st-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.st-badge i {
+    font-size: 6px;
+}
+
+.st-badge.is-pending {
+    background-color: #FEF9C3;
+    color: #A16207;
+}
+
+.st-badge.is-approved {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.st-badge.is-rejected {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Tombol aksi Periksa / Detail */
+.btn-periksa {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #0052CC;
+    color: #FFFFFF;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-periksa:hover {
+    background-color: #0747A6;
+}
+
+.btn-detail-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #FFFFFF;
+    color: #374151;
+    border: 1px solid #D1D5DB;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-detail-outline:hover {
+    background-color: #F9FAFB;
+}
+
+/* Footer info & pagination */
+.verif-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    font-size: 12px;
+    color: #6B7280;
+}
+
+.verif-pagination nav > div:first-child {
+    display: none !important;
+}
+
+.verif-pagination svg {
+    width: 13px !important;
+    height: 13px !important;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.verif-pagination a,
+.verif-pagination span[aria-current="page"] > span,
+.verif-pagination span[aria-disabled="true"] > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.verif-pagination a {
+    color: #374151;
+}
+
+.verif-pagination span[aria-current="page"] > span {
+    background-color: #0052CC;
+    color: #FFFFFF;
+}
+
+.verif-empty {
     text-align: center;
-    color: #718096;
-    padding: 25px;
+    padding: 28px 12px !important;
+    color: #6B7280;
 }
 
-.pagination {
-    margin-top: 20px;
+/* Responsif untuk layar kecil */
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+    .admin-topbar,
+    .admin-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
 }

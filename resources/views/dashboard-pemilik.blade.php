@@ -4,291 +4,298 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Pemilik Kos - SewaKos</title>
-
+    <title>Dashboard Pemilik - SewaKos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/pemilik/sidebar.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard-pemilik.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body>
+<body class="pemilik-body">
+    <div class="pemilik-wrapper">
+        @include('pemilik.components.sidebar')
 
-    <div class="owner-layout">
-
-        {{-- SIDEBAR --}}
-        <aside class="owner-sidebar">
-
-            <a href="{{ route('dashboard.pemilik') }}" class="owner-brand">
-                <span class="owner-brand-icon">
-                    <i class="fa-solid fa-house"></i>
-                </span>
-                <span>
-                    SewaKos
-                    <small>Owner Panel</small>
-                </span>
-            </a>
-
-            <ul class="owner-menu">
-                <li>
-                    <a href="{{ route('dashboard.pemilik') }}" class="active">
-                        <i class="fa-solid fa-border-all menu-icon"></i>
-                        Dashboard
-                    </a>
-                </li>
-
-                <li>
-                    <a href="{{ route('pemilik.kos.index') }}">
-                        <i class="fa-solid fa-house menu-icon"></i>
-                        Data Kos
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#" title="Fitur ini akan dibuat berikutnya">
-                        <i class="fa-solid fa-bed menu-icon"></i>
-                        Data Kamar
-                    </a>
-                </li>
-
-                <li>
-                    <a href="{{ route('pemilik.booking.index') }}">
-                        <i class="fa-solid fa-calendar-check menu-icon"></i>
-                        Manajemen Booking
-                    </a>
-                </li>
-
-                <li>
-                    <a href="#" title="Fitur ini akan dibuat berikutnya">
-                        <i class="fa-solid fa-user menu-icon"></i>
-                        Profil
-                    </a>
-                </li>
-            </ul>
-
-            <div class="owner-sidebar-bottom">
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" class="owner-logout">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                        &nbsp; Keluar
-                    </button>
+        <div class="pemilik-main">
+            <header class="pemilik-topbar">
+                <form
+                    action="{{ \Illuminate\Support\Facades\Route::has('pemilik.booking.index') ? route('pemilik.booking.index') : (\Illuminate\Support\Facades\Route::has('booking.index') ? route('booking.index') : '#') }}"
+                    method="GET" class="topbar-search">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" name="q" value="{{ request('q') }}"
+                        placeholder="Cari kamar, nama penyewa, nomor invoice...">
                 </form>
-            </div>
 
-        </aside>
+                <div class="topbar-right">
+                    <span class="topbar-date">
+                        <i class="fa-regular fa-calendar"></i>
+                        {{ \Carbon\Carbon::now()->locale('id')->translatedFormat('l, d M Y • H:i') }} WIB
+                    </span>
 
-        {{-- KONTEN UTAMA --}}
-        <main class="owner-main">
-
-            {{-- TOPBAR --}}
-            <header class="owner-topbar">
-                <div class="owner-topbar-title">
-                    Dashboard Pemilik Kos
-                </div>
-
-                <div class="owner-profile">
-                    <div class="owner-avatar">
-                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-                    </div>
-                    <div>
-                        <div class="owner-profile-name">
-                            {{ auth()->user()->name }}
-                        </div>
-                        <div class="owner-profile-role">
-                            Pemilik Kos
-                        </div>
-                    </div>
+                    <a href="{{ \Illuminate\Support\Facades\Route::has('profile.edit') ? route('profile.edit') : '#' }}"
+                        class="topbar-profile-btn" title="Profil Akun">
+                        <i class="fa-regular fa-user"></i>
+                    </a>
                 </div>
             </header>
 
-            <div class="owner-content">
-
-                {{-- BANNER --}}
-                <section class="owner-banner">
-                    <div>
-                        <div class="owner-banner-label">DASHBOARD PEMILIK</div>
-                        <h1>Selamat datang, {{ auth()->user()->name }}!</h1>
-                        <p>Kelola informasi kos dan pantau booking penyewa melalui satu halaman.</p>
-                    </div>
-                </section>
-
-                {{-- STATISTIK --}}
-                <div class="owner-section-heading">
-                    <h2>Ringkasan Kos</h2>
-                    <p>Informasi singkat mengenai kos yang kamu kelola.</p>
+            <main class="pemilik-content">
+                <div class="page-greeting">
+                    <h1>Selamat Datang Kembali, {{ auth()->user()->name ?? 'Pemilik Kos' }}!</h1>
+                    <p>Pantau okupansi kamar, permohonan booking masuk, dan kelola operasional kos Anda secara praktis
+                        hari ini.</p>
                 </div>
 
-                <section class="owner-stats">
-                    <div class="owner-stat-card">
-                        <div class="owner-stat-icon stat-blue">
-                            <i class="fa-solid fa-building"></i>
-                        </div>
-                        <div>
-                            <div class="owner-stat-label">Jumlah Kos</div>
-                            <div class="owner-stat-number">{{ $totalKos }}</div>
-                            <div class="owner-stat-note">Kos yang dikelola</div>
-                        </div>
-                    </div>
+                @if (session('success'))
+                    <div class="alert-success">{{ session('success') }}</div>
+                @endif
 
-                    <div class="owner-stat-card">
-                        <div class="owner-stat-icon stat-cyan">
-                            <i class="fa-solid fa-bed"></i>
+                <section class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">TOTAL KOS</span>
+                            <span class="kpi-icon-box">
+                                <i class="fa-regular fa-building"></i>
+                            </span>
                         </div>
-                        <div>
-                            <div class="owner-stat-label">Jumlah Kamar</div>
-                            <div class="owner-stat-number">{{ $totalKamar }}</div>
-                            <div class="owner-stat-note">Total kamar terdaftar</div>
+                        <div class="kpi-value">
+                            {{ $totalKos ?? 0 }} <span class="kpi-unit">Unit Properti</span>
                         </div>
-                    </div>
-
-                    <div class="owner-stat-card">
-                        <div class="owner-stat-icon stat-orange">
-                            <i class="fa-solid fa-calendar-check"></i>
-                        </div>
-                        <div>
-                            <div class="owner-stat-label">Booking Masuk</div>
-                            <div class="owner-stat-number">{{ $bookingMasuk }}</div>
-                            <div class="owner-stat-note">Perlu diperiksa</div>
-                        </div>
-                    </div>
-
-                    <div class="owner-stat-card">
-                        <div class="owner-stat-icon stat-green">
+                        <div class="kpi-sub text-green">
                             <i class="fa-solid fa-circle-check"></i>
+                            {{ $kosAktif ?? 0 }} Aktif Terverifikasi
                         </div>
-                        <div>
-                            <div class="owner-stat-label">Kos Aktif</div>
-                            <div class="owner-stat-number">{{ $kosAktif }}</div>
-                            <div class="owner-stat-note">Kos yang tersedia</div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">JUMLAH KAMAR</span>
+                            <span class="kpi-icon-box">
+                                <i class="fa-solid fa-bed"></i>
+                            </span>
+                        </div>
+                        <div class="kpi-value">
+                            {{ $totalKamar ?? 0 }} <span class="kpi-unit">Total Kamar</span>
+                        </div>
+                        <div class="kpi-sub text-green">
+                            <i class="fa-solid fa-door-open"></i>
+                            {{ $kamarTersedia ?? 0 }} Kos Tersedia
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">BOOKING MASUK</span>
+                            <span class="kpi-icon-box">
+                                <i class="fa-regular fa-clipboard"></i>
+                            </span>
+                        </div>
+                        <div class="kpi-value">
+                            {{ $totalBooking ?? 0 }} <span class="kpi-unit">Permintaan Sewa</span>
+                        </div>
+                        <div class="kpi-sub text-amber">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            {{ $menungguCount ?? 0 }} Perlu Konfirmasi Hari Ini
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-top">
+                            <span class="kpi-label">TOTAL PENDAPATAN</span>
+                            <span class="kpi-icon-box">
+                                <i class="fa-regular fa-credit-card"></i>
+                            </span>
+                        </div>
+                        <div class="kpi-value">
+                            Rp {{ number_format($totalPendapatan ?? 0, 0, ',', '.') }}
+                        </div>
+                        <div class="kpi-sub text-blue">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            Akumulasi Sewa Masuk
                         </div>
                     </div>
                 </section>
 
-                {{-- BOOKING TERBARU (Poin 26) --}}
-                <section class="owner-panel" style="margin-bottom: 24px;">
-                    <div class="owner-panel-header">
-                        <div>
-                            <h2>Booking Terbaru</h2>
-                            <p>Pantau status pembayaran penyewa terbaru.</p>
+                <section class="panel-card">
+                    <div class="panel-header">
+                        <div class="panel-title-group">
+                            <h2>Booking Masuk Menunggu Persetujuan</h2>
+                            <span class="pill-badge">{{ ($bookingMenunggu ?? collect())->count() }} Permintaan
+                                Baru</span>
                         </div>
-                        <button type="button" class="owner-button"
-                            onclick="window.location.href='{{ route('pemilik.booking.index') }}'">
-                            <i class="fa-solid fa-arrow-right"></i>
-                            Lihat Semua
-                        </button>
                     </div>
 
-                    <div class="owner-table-wrap">
-                        <table class="owner-table">
-                            <thead>
-                                <tr>
-                                    <th>Pencari</th>
-                                    <th>Kos</th>
-                                    <th>Total</th>
-                                    <th>Status Booking</th>
-                                    <th>Status Pembayaran</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($bookingTerbaru as $b)
-                                    <tr>
-                                        <td>{{ $b->pencari->name ?? '-' }}</td>
-                                        <td>{{ $b->kos->nama_kos ?? '-' }}</td>
-                                        <td>Rp{{ number_format($b->total_harga, 0, ',', '.') }}</td>
-                                        <td>
-                                            @if ($b->status === 'menunggu')
-                                                <span class="badge badge-menunggu">Menunggu</span>
-                                            @elseif ($b->status === 'disetujui')
-                                                <span class="badge badge-disetujui">Disetujui</span>
-                                            @elseif ($b->status === 'ditolak')
-                                                <span class="badge badge-ditolak">Ditolak</span>
-                                            @else
-                                                <span class="badge badge-default">{{ ucfirst($b->status) }}</span>
-                                            @endif
-                                        </td>
-                                        <td>
-                                            @if ($b->status_pembayaran === 'belum_ada')
-                                                <span class="badge badge-belum">Belum Bayar</span>
-                                            @elseif ($b->status_pembayaran === 'menunggu_pembayaran')
-                                                <span class="badge badge-menunggu">Menunggu</span>
-                                            @elseif ($b->status_pembayaran === 'berhasil')
-                                                <span class="badge badge-disetujui">Lunas</span>
-                                            @elseif ($b->status_pembayaran === 'gagal')
-                                                <span class="badge badge-ditolak">Gagal</span>
-                                            @elseif ($b->status_pembayaran === 'kedaluwarsa')
-                                                <span class="badge badge-ditolak">Kedaluwarsa</span>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="5" style="text-align: center; padding: 40px; color: #718096;">
-                                            Belum ada booking terbaru.
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
+                    <div class="info-banner">
+                        <i class="fa-solid fa-shield-halved info-banner-icon"></i>
+                        <div class="info-banner-text">
+                            <strong>Keamanan Pembayaran Terjamin oleh SewaKos Mitra:</strong>
+                            <span>Seluruh calon penghuni di bawah ini mengajukan sewa melalui platform SewaKos.
+                                Verifikasi tanggal masuk, durasi sewa, dan catatan penghuni sebelum menetapkan status
+                                persetujuan.</span>
+                        </div>
+                    </div>
+
+                    <div class="booking-list">
+                        @forelse(($bookingMenunggu ?? collect()) as $booking)
+                            @php
+                                $namaPenyewa = $booking->pencari->name ?? 'Penyewa';
+                                $inisial = collect(explode(' ', trim($namaPenyewa)))
+                                    ->filter()
+                                    ->take(2)
+                                    ->map(fn($kata) => strtoupper(substr($kata, 0, 1)))
+                                    ->implode('');
+                            @endphp
+
+                            <div class="booking-item">
+                                <div class="booking-left">
+                                    <div class="booking-avatar">{{ $inisial ?: 'PN' }}</div>
+
+                                    <div class="booking-details">
+                                        <div class="booking-penyewa">
+                                            {{ $namaPenyewa }}
+                                            <span class="booking-kos-tag">•
+                                                {{ $booking->kos->nama_kos ?? 'Kos' }}</span>
+                                        </div>
+
+                                        <div class="booking-meta">
+                                            <span class="meta-inline">
+                                                <i class="fa-regular fa-calendar"></i>
+                                                Sewa: <strong>{{ $booking->durasi_bulan }} Bulan</strong>
+                                                (Rp {{ number_format($booking->total_harga, 0, ',', '.') }})
+                                            </span>
+                                            <span class="meta-inline">
+                                                <i class="fa-solid fa-arrow-turn-up"></i>
+                                                Masuk:
+                                                <strong>{{ \Carbon\Carbon::parse($booking->tanggal_mulai)->locale('id')->translatedFormat('d M Y') }}</strong>
+                                            </span>
+                                        </div>
+
+                                        @if (!empty($booking->catatan))
+                                            <div class="booking-note">"{{ $booking->catatan }}"</div>
+                                        @endif
+                                    </div>
+                                </div>
+
+                                <div class="booking-actions">
+                                    @if ($booking->status === 'menunggu')
+                                        @if (\Illuminate\Support\Facades\Route::has('pemilik.booking.tolak'))
+                                            <form action="{{ route('pemilik.booking.tolak', $booking->id) }}"
+                                                method="POST">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="btn-tolak">
+                                                    <i class="fa-solid fa-xmark"></i> Tolak
+                                                </button>
+                                            </form>
+                                        @endif
+
+                                        @if (\Illuminate\Support\Facades\Route::has('pemilik.booking.setujui'))
+                                            <form action="{{ route('pemilik.booking.setujui', $booking->id) }}"
+                                                method="POST">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="btn-setujui">
+                                                    <i class="fa-solid fa-check"></i> Setujui Booking
+                                                </button>
+                                            </form>
+                                        @endif
+                                    @elseif($booking->status === 'disetujui')
+                                        <span class="status-pill-approved">
+                                            <i class="fa-solid fa-check"></i> Disetujui
+                                        </span>
+                                    @else
+                                        <span class="status-pill-neutral">{{ ucfirst($booking->status) }}</span>
+                                    @endif
+                                </div>
+                            </div>
+                        @empty
+                            <div class="empty-state">Belum ada booking masuk yang menunggu persetujuan.</div>
+                        @endforelse
                     </div>
                 </section>
 
-                {{-- TABEL DATA KOS --}}
-                <section class="owner-panel">
-                    <div class="owner-panel-header">
-                        <div>
-                            <h2>Data Kos Saya</h2>
-                            <p>Daftar kos yang kamu kelola.</p>
+                <div class="bottom-grid">
+                    <section class="panel-card">
+                        <div class="panel-header-col">
+                            <h3>Jatuh Tempo Sewa</h3>
+                            <p class="panel-subtitle">Daftar penghuni aktif yang masa sewanya segera berakhir.</p>
                         </div>
-                        <button type="button" class="owner-button"
-                            onclick="window.location.href='{{ route('pemilik.kos.create') }}'">
-                            <i class="fa-solid fa-plus"></i>
-                            Tambah Kos
-                        </button>
-                    </div>
 
-                    <div class="owner-table-wrap">
-                        <table class="owner-table">
-                            <thead>
-                                <tr>
-                                    <th>Nama Kos</th>
-                                    <th>Lokasi</th>
-                                    <th>Tipe Kos</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @forelse ($kos as $item)
-                                    <tr>
-                                        <td>{{ $item->nama_kos }}</td>
-                                        <td>{{ $item->alamat }}</td>
-                                        <td>{{ $item->kategori }}</td>
-                                        <td>
-                                            @if ($item->tersedia)
-                                                <span class="badge badge-disetujui">Tersedia</span>
-                                            @else
-                                                <span class="badge badge-ditolak">Tidak Tersedia</span>
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="4" style="text-align: center; padding: 40px;">
-                                            Belum ada data kos. Silakan tambahkan kos terlebih dahulu.
-                                        </td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
+                        <div class="mini-list">
+                            @forelse(($jatuhTempoMingguIni ?? collect()) as $item)
+                                @php
+                                    $tglSelesai = \Carbon\Carbon::parse($item->tanggal_mulai)->addMonths(
+                                        (int) $item->durasi_bulan,
+                                    );
+                                    $sisaHari = max(0, \Carbon\Carbon::today()->diffInDays($tglSelesai, false));
+                                @endphp
+                                <div class="mini-row">
+                                    <div>
+                                        <div class="mini-title">{{ $item->pencari->name ?? 'Penghuni' }}</div>
+                                        <div class="mini-sub">
+                                            <i class="fa-regular fa-calendar"></i>
+                                            {{ $tglSelesai->locale('id')->translatedFormat('d M Y') }}
+                                            <span class="sisa-hari">Sisa {{ $sisaHari }} Hari</span>
+                                        </div>
+                                    </div>
+                                    <div class="mini-price text-right">
+                                        <strong>Rp {{ number_format($item->kos->harga ?? 0, 0, ',', '.') }}</strong>
+                                        <span>/ bulan</span>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="empty-state">Tidak ada jadwal jatuh tempo sewa terdekat.</div>
+                            @endforelse
+                        </div>
 
-                <div class="owner-footer-note">
-                    SewaKos &copy; {{ date('Y') }} — Dashboard Pemilik Kos
+                        <div class="panel-footer-link">
+                            <a
+                                href="{{ \Illuminate\Support\Facades\Route::has('pemilik.booking.index') ? route('pemilik.booking.index') : (\Illuminate\Support\Facades\Route::has('booking.index') ? route('booking.index') : '#') }}">
+                                Lihat Semua Penghuni <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </section>
+
+                    <section class="panel-card">
+                        <div class="panel-header">
+                            <h3>Aktivitas Keuangan Terbaru</h3>
+                            <a href="{{ \Illuminate\Support\Facades\Route::has('pemilik.booking.index') ? route('pemilik.booking.index', ['tab' => 'riwayat']) : '#' }}"
+                                class="link-sm">
+                                Lihat Riwayat Lengkap <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+
+                        <div class="mini-list">
+                            @forelse(($aktivitasTerbaru ?? collect()) as $trx)
+                                <div class="mini-row">
+                                    <div class="trx-left">
+                                        <span class="trx-arrow">
+                                            <i class="fa-solid fa-arrow-down-left"></i>
+                                        </span>
+                                        <div>
+                                            <div class="mini-title">
+                                                Sewa {{ $trx->durasi_bulan }} Bln - {{ $trx->kos->nama_kos ?? 'Kos' }}
+                                            </div>
+                                            <div class="mini-sub">
+                                                Penghuni: {{ $trx->pencari->name ?? '-' }} • Ref:
+                                                BK-{{ str_pad($trx->id, 5, '0', STR_PAD_LEFT) }}
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mini-price text-right">
+                                        <strong class="text-green">+Rp
+                                            {{ number_format($trx->total_harga, 0, ',', '.') }}</strong>
+                                        <span>{{ optional($trx->created_at)->locale('id')->translatedFormat('d M, H:i') }}
+                                            WIB</span>
+                                    </div>
+                                </div>
+                            @empty
+                                <div class="empty-state">Belum ada aktivitas transaksi terbaru.</div>
+                            @endforelse
+                        </div>
+                    </section>
                 </div>
-
-            </div>
-        </main>
+            </main>
+        </div>
     </div>
-
 </body>
 
 </html>

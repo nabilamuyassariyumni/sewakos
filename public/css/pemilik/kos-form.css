@@ -1,0 +1,576 @@
+/* Reset dasar dan pengaturan font utama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.pemilik-body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F4F7FB;
+    color: #111827;
+}
+
+/* Layout utama sidebar kiri + konten utama kanan */
+.pemilik-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.pemilik-main-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar bagian atas */
+.pemilik-topbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pemilik-search-box {
+    position: relative;
+    width: 300px;
+    max-width: 100%;
+}
+
+.pemilik-search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+    font-size: 12.5px;
+}
+
+.pemilik-search-box input {
+    width: 100%;
+    padding: 7px 14px 7px 34px;
+    border: 1px solid #E5E7EB;
+    border-radius: 999px;
+    font-size: 12px;
+    background-color: #F9FAFB;
+    color: #111827;
+}
+
+.pemilik-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.pemilik-date-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #6B7280;
+}
+
+.pemilik-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #F3F4F6;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Konten utama halaman tambah kos */
+.kos-container {
+    width: 100%;
+    max-width: none;
+    padding: 22px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.kos-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #0052CC;
+    text-decoration: none;
+    width: fit-content;
+}
+
+.kos-back-link:hover {
+    text-decoration: underline;
+}
+
+.kos-page-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.kos-page-header p {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+/* Alert error validasi */
+.kos-alert-error {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background-color: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+/* Kartu bagian bernomor (1 - 5) */
+.kos-section-card {
+    background-color: #FFFFFF;
+    width: 100%;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+}
+
+.kos-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+.kos-section-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.kos-step-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #EFF6FF;
+    color: #0052CC;
+    font-size: 12px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kos-section-head h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.kos-section-head p {
+    font-size: 12px;
+    color: #6B7280;
+    margin-top: 2px;
+}
+
+.kos-section-chip {
+    background-color: #F3F4F6;
+    color: #4B5563;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Form group & input */
+.kos-field-group {
+    margin-bottom: 16px;
+}
+
+.kos-field-group:last-child {
+    margin-bottom: 0;
+}
+
+.kos-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1F2937;
+    margin-bottom: 6px;
+}
+
+.kos-req {
+    color: #DC2626;
+}
+
+.kos-hint {
+    font-size: 11.5px;
+    color: #6B7280;
+    margin-top: 5px;
+}
+
+.kos-input,
+.kos-select,
+.kos-textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #111827;
+    background-color: #FFFFFF;
+}
+
+.kos-input:focus,
+.kos-select:focus,
+.kos-textarea:focus {
+    outline: none;
+    border-color: #0052CC;
+    box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.1);
+}
+
+.kos-textarea {
+    min-height: 86px;
+    resize: vertical;
+}
+
+.kos-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+/* Pilihan kartu kategori penghuni */
+.kategori-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.kategori-card-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.kategori-card-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.kategori-card-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 9px;
+    background-color: #FFFFFF;
+    color: #374151;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: all 0.15s ease;
+}
+
+.kategori-card-option input[type="radio"]:checked + .kategori-card-box {
+    border-color: #0052CC;
+    background-color: #EFF6FF;
+    color: #0052CC;
+}
+
+/* Grid checklist fasilitas */
+.fasilitas-sub-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1F2937;
+    margin: 14px 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.fasilitas-sub-title:first-child {
+    margin-top: 0;
+}
+
+.fasilitas-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 14px;
+}
+
+.fasilitas-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #374151;
+    background-color: #FAFBFD;
+    cursor: pointer;
+}
+
+.fasilitas-check-item input[type="checkbox"] {
+    accent-color: #0052CC;
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+/* Area dropzone foto & preview */
+.kos-upload-dropzone {
+    border: 1.5px dashed #93C5FD;
+    background-color: #F8FAFC;
+    border-radius: 10px;
+    padding: 22px 16px;
+    text-align: center;
+}
+
+.kos-upload-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: #EFF6FF;
+    color: #0052CC;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.kos-upload-dropzone p {
+    font-size: 13px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.kos-upload-dropzone small {
+    display: block;
+    font-size: 11.5px;
+    color: #6B7280;
+    margin-bottom: 10px;
+}
+
+.kos-upload-dropzone input[type="file"] {
+    max-width: 340px;
+    margin: 0 auto;
+    font-size: 12px;
+    color: #374151;
+}
+
+.kos-preview-box {
+    margin-top: 14px;
+    display: none;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.kos-preview-box.is-visible {
+    display: flex;
+}
+
+.kos-preview-box img {
+    width: 150px;
+    height: 105px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+}
+
+.btn-hapus-preview {
+    background-color: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+    border-radius: 7px;
+    padding: 6px 11px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Input prefix / suffix harga & satuan */
+.kos-input-affix {
+    display: flex;
+    align-items: center;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    overflow: hidden;
+}
+
+.kos-input-affix span {
+    padding: 9px 11px;
+    background-color: #F9FAFB;
+    color: #6B7280;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.kos-input-affix input {
+    border: none;
+    border-radius: 0;
+    flex: 1;
+    padding: 9px 10px;
+    font-size: 13px;
+    color: #111827;
+}
+
+.kos-input-affix input:focus {
+    outline: none;
+}
+
+.kos-error-text {
+    font-size: 12px;
+    color: #DC2626;
+    margin-top: 5px;
+}
+
+/* Bar aksi bawah */
+.kos-bottom-bar {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 14px 22px;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.kos-bottom-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #6B7280;
+}
+
+.kos-bottom-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-kos-batal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid #D1D5DB;
+    background-color: #FFFFFF;
+    color: #374151;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-kos-batal:hover {
+    background-color: #F9FAFB;
+}
+
+.btn-kos-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: none;
+    background-color: #0052CC;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-kos-submit:hover {
+    background-color: #0747A6;
+}
+
+/* Tampilan foto kos yang sudah tersimpan di halaman edit */
+.kos-current-photo-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    background-color: #F9FAFB;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.kos-current-photo-box img {
+    width: 140px;
+    height: 96px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid #E5E7EB;
+}
+
+.kos-current-photo-meta {
+    font-size: 12px;
+    color: #4B5563;
+}
+
+.kos-current-photo-meta strong {
+    display: block;
+    font-size: 12.5px;
+    color: #111827;
+    margin-bottom: 3px;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+    .kategori-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .fasilitas-grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .pemilik-layout {
+        flex-direction: column;
+    }
+    .pemilik-topbar,
+    .kos-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .kos-grid-2,
+    .kategori-cards-grid,
+    .fasilitas-grid-3 {
+        grid-template-columns: 1fr;
+    }
+}

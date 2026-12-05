@@ -1,271 +1,508 @@
-
-/* Container utama */
-.booking-owner-container {
-    max-width: 1150px;
-    margin: 40px auto;
-    padding: 0 24px;
-    color: #15336F;
+* {
+    box-sizing: border-box;
 }
 
-/* Header */
-.booking-owner-header {
-    margin-bottom: 28px;
+.pemilik-body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #F5F7FA;
+    color: #172B4D;
 }
 
-.booking-owner-header h1 {
-    font-size: 28px;
-    font-weight: 800;
-    margin-bottom: 8px;
+.pemilik-wrapper {
+    display: flex;
+    min-height: 100vh;
 }
 
-.booking-owner-header p {
+.pemilik-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar */
+.pemilik-topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #E6EAF0;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.topbar-search {
+    position: relative;
+    width: 340px;
+    max-width: 100%;
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #9CA3AF;
+    pointer-events: none;
+}
+
+.topbar-search input {
+    width: 100%;
+    padding: 8px 14px 8px 34px;
+    border: 1px solid #E2E6EC;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #172B4D;
+    background-color: #F9FAFB;
+}
+
+.topbar-search input:focus {
+    outline: none;
+    border-color: #0052CC;
+    background-color: #ffffff;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.topbar-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #5E6C84;
+}
+
+.topbar-profile-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #F0F2F5;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
     font-size: 14px;
-    color: #718096;
 }
 
-/* Daftar booking */
-.owner-booking-list {
+/* Main Content */
+.pemilik-content {
+    padding: 24px 28px 32px;
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
-.owner-booking-card {
-    background: #ffffff;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    padding: 22px;
-}
-
-/* Bagian atas */
-.owner-booking-top {
+.page-header-row {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 15px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid #E2E8F0;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
 }
 
-.booking-code {
-    display: block;
-    font-size: 12px;
-    color: #718096;
-    margin-bottom: 7px;
-}
-
-.owner-booking-top h3 {
-    font-size: 18px;
-    font-weight: 800;
-}
-
-/* Status */
-.status {
-    padding: 7px 13px;
-    border-radius: 20px;
-    font-size: 12px;
+.page-header-row h1 {
+    margin: 0 0 4px;
+    font-size: 22px;
     font-weight: 700;
+    color: #111827;
 }
 
-.status-menunggu {
-    background: #FFF4D6;
-    color: #A66A00;
+.page-header-row p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #6B7280;
 }
 
-.status-disetujui {
-    background: #DDF7E9;
-    color: #16834B;
+.alert-success {
+    background-color: #ECFDF5;
+    color: #065F46;
+    border: 1px solid #A7F3D0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
 }
 
-.status-ditolak {
-    background: #FDE5E5;
-    color: #C53030;
+/* Filter Toolbar */
+.filter-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
 }
 
-/* Detail booking */
-.owner-booking-details {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    padding: 22px 0;
+.filter-pills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
-.owner-booking-details div {
+.filter-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #E5E7EB;
+    background-color: #ffffff;
+    color: #4B5563;
+    transition: all 0.15s ease;
+}
+
+.filter-pill:hover {
+    border-color: #CBD5E1;
+    color: #111827;
+}
+
+.filter-pill.active {
+    background-color: #0052CC;
+    border-color: #0052CC;
+    color: #ffffff;
+}
+
+.booking-search-box {
+    position: relative;
+    width: 260px;
+    max-width: 100%;
+}
+
+.booking-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12.5px;
+    color: #9CA3AF;
+    pointer-events: none;
+}
+
+.booking-search-box input {
+    width: 100%;
+    padding: 7px 12px 7px 32px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #172B4D;
+    background-color: #ffffff;
+}
+
+.booking-search-box input:focus {
+    outline: none;
+    border-color: #0052CC;
+}
+
+/* Booking Cards */
+.booking-cards-wrap {
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 14px;
 }
 
-.owner-booking-details span,
-.owner-booking-note span {
-    color: #718096;
-    font-size: 12px;
+.mgmt-booking-card {
+    background-color: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
 }
 
-.owner-booking-details strong {
-    color: #15336F;
-    font-size: 13px;
+.mgmt-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #F3F4F6;
 }
 
-/* Catatan */
-.owner-booking-note {
-    padding: 14px;
-    background: #F4F7FF;
-    border-radius: 9px;
+.mgmt-booking-id {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #6B7280;
+    margin-bottom: 3px;
 }
 
-.owner-booking-note p {
-    color: #15336F;
-    font-size: 13px;
+.mgmt-kos-name {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.mgmt-top-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* Status Badges */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+
+.badge-status.is-approved {
+    background-color: #ECFDF5;
+    color: #059669;
+    border: 1px solid #A7F3D0;
+}
+
+.badge-status.is-pending {
+    background-color: #FEF3C7;
+    color: #B45309;
+    border: 1px solid #FDE68A;
+}
+
+.badge-status.is-rejected {
+    background-color: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+}
+
+.badge-status.is-neutral {
+    background-color: #F3F4F6;
+    color: #4B5563;
+}
+
+/* Detail Grid */
+.mgmt-details-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.mgmt-detail-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.mgmt-detail-label {
+    font-size: 11.5px;
+    color: #6B7280;
+}
+
+.mgmt-detail-value {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.mgmt-payment-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+}
+
+.mgmt-payment-box {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.payment-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    width: fit-content;
+}
+
+.payment-pill.is-paid {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.payment-pill.is-unpaid {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.payment-pill.is-failed {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.payment-pill.is-muted {
+    background-color: #F3F4F6;
+    color: #4B5563;
+}
+
+.mgmt-catatan {
+    font-size: 12.5px;
+    font-style: italic;
+    color: #6B7280;
+    background-color: #F9FAFB;
+    border-left: 3px solid #D1D5DB;
+    padding: 7px 11px;
+    border-radius: 0 6px 6px 0;
+}
+
+.mgmt-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mgmt-actions form {
+    margin: 0;
+}
+
+.btn-tolak,
+.btn-setujui {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-tolak {
+    background-color: #ffffff;
+    border: 1px solid #D1D5DB;
+    color: #374151;
+}
+
+.btn-tolak:hover {
+    background-color: #F9FAFB;
+}
+
+.btn-setujui {
+    background-color: #0052CC;
+    border: 1px solid #0052CC;
+    color: #ffffff;
+}
+
+.btn-setujui:hover {
+    background-color: #0747A6;
+}
+
+.empty-state-card {
+    background-color: #ffffff;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 36px 20px;
+    text-align: center;
+    color: #6B7280;
+    font-size: 13.5px;
+}
+
+.pagination-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
     margin-top: 6px;
 }
 
-/* Pesan kosong */
-.empty-booking {
-    padding: 50px 20px;
-    background: #ffffff;
-    border: 1px solid #E2E8F0;
-    border-radius: 14px;
-    text-align: center;
-}
-
-.empty-booking h3 {
-    font-size: 19px;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
-
-.empty-booking p {
-    color: #718096;
-    font-size: 14px;
-}
-
-/* Pesan berhasil */
-.alert-success {
-    background: #DDF7E9;
-    color: #16834B;
-    padding: 14px 18px;
-    border-radius: 9px;
-    margin-bottom: 20px;
-}
-
-/* Pagination */
-.booking-pagination {
-    margin-top: 25px;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .owner-booking-details {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .owner-booking-top {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-}
-
-@media (max-width: 480px) {
-    .booking-owner-container {
-        padding: 0 15px;
-        margin-top: 25px;
-    }
-
-    .owner-booking-card {
-        padding: 16px;
-    }
-
-    .owner-booking-details {
-        gap: 16px;
-    }
-}
-
-
-/* ========================================
-   TOMBOL TINDAKAN BOOKING PEMILIK
-======================================== */
-
-.booking-owner-actions {
+.pagination-wrap nav {
     display: flex;
-    gap: 12px;
-    margin-top: 22px;
-    padding-top: 18px;
-    border-top: 1px solid #E2E8F0;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
 }
 
-.booking-owner-actions form {
-    flex: 1;
+.pagination-wrap nav > div:first-child {
+    display: none !important;
 }
 
-.booking-owner-actions button {
-    width: 100%;
-    padding: 12px 16px;
-    border: none;
-    border-radius: 9px;
-    font-size: 14px;
+.pagination-wrap svg {
+    width: 14px !important;
+    height: 14px !important;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.pagination-wrap a,
+.pagination-wrap span[aria-current="page"] > span,
+.pagination-wrap span[aria-disabled="true"] > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 7px;
+    font-size: 12.5px;
     font-weight: 600;
-    cursor: pointer;
-    transition: 0.2s ease;
+    text-decoration: none;
 }
 
-/* Tombol Terima */
-.btn-booking-accept {
-    background: #16A765;
-    color: #FFFFFF;
+.pagination-wrap a {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #E5E7EB;
 }
 
-.btn-booking-accept:hover {
-    background: #128951;
+.pagination-wrap a:hover {
+    border-color: #0052CC;
+    color: #0052CC;
 }
 
-/* Tombol Tolak */
-.btn-booking-reject {
-    background: #FEE2E2;
-    color: #B91C1C;
+.pagination-wrap span[aria-current="page"] > span {
+    background-color: #0052CC;
+    color: #ffffff;
+    border: 1px solid #0052CC;
 }
 
-.btn-booking-reject:hover {
-    background: #FECACA;
+.pagination-wrap span[aria-disabled="true"] > span {
+    background-color: #F9FAFB;
+    color: #9CA3AF;
+    border: 1px solid #E5E7EB;
 }
 
-/* Responsif untuk layar kecil */
-@media (max-width: 576px) {
-    .booking-owner-actions {
-        flex-direction: column;
+.pagination-wrap nav > div:first-child {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    .mgmt-details-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
-
-/* =========================================
-   CSS untuk Status Pembayaran (Pemilik)
-   ========================================= */
-.status-pembayaran {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-}
-
-.status-pembayaran.belum-ada {
-    background: #E2E8F0;
-    color: #718096;
-}
-
-.status-pembayaran.menunggu-pembayaran {
-    background: #FFF3CD;
-    color: #856404;
-}
-
-.status-pembayaran.berhasil {
-    background: #D1FAE5;
-    color: #059669;
-}
-
-.status-pembayaran.gagal,
-.status-pembayaran.kedaluwarsa {
-    background: #FEE2E2;
-    color: #DC2626;
+@media (max-width: 768px) {
+    .pemilik-wrapper {
+        flex-direction: column;
+    }
+    .pemilik-topbar,
+    .pemilik-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .mgmt-card-top,
+    .mgmt-payment-row {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .mgmt-details-grid {
+        grid-template-columns: 1fr;
+    }
 }

@@ -1,0 +1,157 @@
+/* Wrapper utama sidebar Pemilik di sisi kiri layar */
+.pemilik-sidebar {
+    width: 224px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+    background-color: #0052CC;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 14px;
+    flex-shrink: 0;
+}
+
+/* Header brand di bagian atas sidebar */
+.pemilik-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 10px 22px;
+}
+
+.pemilik-brand-icon {
+    font-size: 16px;
+    color: #FFFFFF;
+}
+
+.pemilik-brand-text {
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.pemilik-brand-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #36B37E;
+    margin-top: 4px;
+}
+
+/* Daftar navigasi */
+.pemilik-sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pemilik-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.86);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.pemilik-nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+}
+
+.pemilik-nav-link.active {
+    background-color: #1A6BFF;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.pemilik-nav-link i {
+    width: 16px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Footer profil & logout di bawah sidebar */
+.pemilik-sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.pemilik-profile-mini {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.pemilik-profile-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: #FFFFFF;
+    color: #0052CC;
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.pemilik-profile-meta {
+    min-width: 0;
+}
+
+.pemilik-profile-name {
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pemilik-profile-email {
+    font-size: 10.5px;
+    opacity: 0.78;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pemilik-logout-form {
+    margin: 0;
+}
+
+.pemilik-logout-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.pemilik-logout-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    .pemilik-sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+}

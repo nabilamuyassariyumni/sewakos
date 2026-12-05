@@ -1,0 +1,258 @@
+/* Reset dasar dan tipografi utama */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.admin-body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F4F7FB;
+    color: #111827;
+}
+
+/* Struktur layout fleksibel sidebar + konten utama */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-main-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar bagian atas */
+.admin-topbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.admin-search-box {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+}
+
+.admin-search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+    font-size: 12.5px;
+}
+
+.admin-search-box input {
+    width: 100%;
+    padding: 8px 14px 8px 34px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 12.5px;
+    background-color: #F9FAFB;
+    color: #111827;
+}
+
+.admin-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-date-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #6B7280;
+}
+
+.admin-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #F3F4F6;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Konten utama halaman profil admin */
+.admin-profile-content {
+    padding: 24px 28px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 920px;
+}
+
+.admin-profile-header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.admin-profile-header p {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+/* Kartu form profil & password */
+.admin-profile-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    padding: 22px 24px;
+}
+
+.admin-profile-card h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.admin-profile-card .card-desc {
+    font-size: 12.5px;
+    color: #6B7280;
+    margin-bottom: 18px;
+}
+
+.form-group-item {
+    margin-bottom: 14px;
+}
+
+.form-group-item label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.form-group-item input {
+    width: 100%;
+    max-width: 460px;
+    padding: 9px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #111827;
+}
+
+.form-group-item input:focus {
+    outline: none;
+    border-color: #0052CC;
+}
+
+.btn-simpan-profil {
+    background-color: #111827;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+}
+
+.btn-simpan-profil:hover {
+    background-color: #1F2937;
+}
+
+.alert-status-ok {
+    font-size: 12.5px;
+    color: #059669;
+    font-weight: 600;
+    margin-left: 10px;
+}
+
+.field-error-text {
+    font-size: 12px;
+    color: #DC2626;
+    margin-top: 4px;
+}
+
+/* Penyesuaian elemen bawaan partial Breeze di dalam kartu profil Admin */
+.profile-partial-wrap {
+    max-width: 560px;
+}
+
+.profile-partial-wrap header h2 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.profile-partial-wrap header p,
+.profile-partial-wrap p.text-sm {
+    font-size: 12.5px;
+    color: #6B7280;
+    line-height: 1.5;
+}
+
+.profile-partial-wrap label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    margin-top: 14px;
+    margin-bottom: 6px;
+}
+
+.profile-partial-wrap input[type="text"],
+.profile-partial-wrap input[type="email"],
+.profile-partial-wrap input[type="password"] {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    color: #111827;
+    background-color: #FFFFFF;
+}
+
+.profile-partial-wrap button[type="submit"] {
+    margin-top: 16px;
+    background-color: #0052CC;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-partial-wrap button[type="submit"]:hover {
+    background-color: #0747A6;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+    .admin-topbar,
+    .admin-profile-content {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+}

@@ -7,30 +7,80 @@ use Illuminate\Http\Request;
 
 class AdminVerifikasiKosController extends Controller
 {
-    // Menampilkan daftar kos yang menunggu verifikasi
-    public function index()
+    // Menampilkan daftar pengajuan kos untuk diverifikasi dengan filter pencarian, kategori, dan status
+    public function index(Request $request)
     {
-        $kos = Kos::with('pemilik')
-            ->where('status_verifikasi', 'menunggu')
-            ->latest()
-            ->paginate(10);
+        // Hitung jumlah kos menunggu untuk badge sidebar
+        $kosMenunggu = Kos::where('status_verifikasi', 'menunggu')->count();
 
-        return view('admin.kos.daftar-verifikasi', compact('kos'));
-    }
+        $query = Kos::with('pemilik')->latest();
 
-    // Menampilkan SEMUA kos untuk pengelolaan Admin (Poin 21 & 22)
-    public function semuaKos(Request $request)
-    {
-        $status = $request->query('status');
-        $query = Kos::with('pemilik');
+        // Filter kata kunci nama kos, alamat, atau nama pemilik
+        if ($request->filled('cari')) {
+            $cari = $request->input('cari');
+            $query->where(function ($q) use ($cari) {
+                $q->where('nama_kos', 'like', "%{$cari}%")
+                    ->orWhere('alamat', 'like', "%{$cari}%")
+                    ->orWhereHas('pemilik', function ($sub) use ($cari) {
+                        $sub->where('name', 'like', "%{$cari}%");
+                    });
+            });
+        }
 
-        if (in_array($status, ['menunggu', 'disetujui', 'ditolak'])) {
+        // Filter kategori kos jika dipilih selain "semua"
+        if ($request->filled('kategori') && $request->input('kategori') !== 'semua') {
+            $query->where('kategori', $request->input('kategori'));
+        }
+
+        // Filter status verifikasi (default "menunggu" jika tidak dikirim)
+        $status = $request->input('status', 'menunggu');
+        if ($status !== 'semua' && in_array($status, ['menunggu', 'disetujui', 'ditolak'], true)) {
             $query->where('status_verifikasi', $status);
         }
 
-        $kos = $query->latest()->paginate(10)->withQueryString();
+        $kosList = $query->paginate(6)->withQueryString();
 
-        return view('admin.kos.semua-kos', compact('kos', 'status'));
+        return view('admin.kos.daftar-verifikasi', compact(
+            'kosList',
+            'kosMenunggu',
+            'status'
+        ));
+    }
+
+    // Menampilkan seluruh data kos di platform untuk dikelola Admin dengan filter status dan pencarian
+    public function semuaKos(Request $request)
+    {
+        // Hitung jumlah kos berstatus menunggu untuk badge pada sidebar
+        $kosMenunggu = Kos::where('status_verifikasi', 'menunggu')->count();
+
+        $query = Kos::with('pemilik')->latest();
+
+        // Filter berdasarkan status verifikasi jika dipilih selain "semua"
+        $status = $request->input('status', 'semua');
+        if (in_array($status, ['menunggu', 'disetujui', 'ditolak'], true)) {
+            $query->where('status_verifikasi', $status);
+        }
+
+        // Filter kata kunci pencarian pada nama kos, alamat, atau nama pemilik
+        $keyword = $request->input('cari', $request->input('q', ''));
+        if (!empty($keyword)) {
+            $query->where(function ($q) use ($keyword) {
+                $q->where('nama_kos', 'like', "\%{$keyword}%")
+                    ->orWhere('alamat', 'like', "%{$keyword}%")
+                    ->orWhereHas('pemilik', function ($sub) use ($keyword) {
+                        $sub->where('name', 'like', "\%{$keyword}%");
+                    });
+            });
+        }
+
+        $kosList = $query->paginate(10)->withQueryString();
+
+        return view('admin.kos.semua-kos', compact(
+            'kosList',
+            'kosMenunggu',
+            'status',
+            'keyword'
+        ));
     }
 
     // Menampilkan detail kos
@@ -57,5 +107,28 @@ class AdminVerifikasiKosController extends Controller
                 'success',
                 'Status kos berhasil diubah menjadi ' . $kos->status_verifikasi
             );
+    }
+
+    // Menampilkan halaman detail kos tersendiri untuk Admin (berbeda dari halaman verifikasi)
+    public function detail($id)
+    {
+        // Hitung jumlah kos menunggu verifikasi untuk badge pada sidebar
+        $kosMenunggu = Kos::where('status_verifikasi', 'menunggu')->count();
+
+        // Ambil data kos beserta relasi pemiliknya
+        $kos = Kos::with('pemilik')->findOrFail($id);
+
+        // Hitung ringkasan booking terkait kos ini
+        $totalBookingKos = \App\Models\Booking::where('kos_id', $kos->id)->count();
+        $bookingAktifKos = \App\Models\Booking::where('kos_id', $kos->id)
+            ->where('status', 'disetujui')
+            ->count();
+
+        return view('admin.kos.detail', compact(
+            'kos',
+            'kosMenunggu',
+            'totalBookingKos',
+            'bookingAktifKos'
+        ));
     }
 }

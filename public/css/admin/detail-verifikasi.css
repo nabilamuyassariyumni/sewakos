@@ -1,153 +1,294 @@
+/* Reset dasar dan pengaturan font utama */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: 'Plus Jakarta Sans', Arial, sans-serif;
-    background: #F4F7FF;
-    color: #15336F;
-    padding: 30px;
+.admin-body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #F4F7FB;
+    color: #111827;
 }
 
+/* Layout utama sidebar kiri + konten utama kanan */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-main-wrap {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Topbar bagian atas */
+.admin-topbar {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E5E7EB;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.admin-search-box {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+}
+
+.admin-search-box i {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9CA3AF;
+    font-size: 12.5px;
+}
+
+.admin-search-box input {
+    width: 100%;
+    padding: 8px 14px 8px 34px;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    font-size: 12.5px;
+    background-color: #F9FAFB;
+    color: #111827;
+}
+
+.admin-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-date-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #6B7280;
+}
+
+.admin-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #F3F4F6;
+    color: #374151;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* Konten utama memenuhi lebar area konten */
 .container {
-    max-width: 950px;
-    margin: auto;
-}
-
-.header {
-    margin-bottom: 25px;
-}
-
-.header h1 {
-    font-size: 25px;
-    margin-bottom: 8px;
-}
-
-.header p {
-    color: #718096;
+    width: 100%;
+    max-width: none;
+    padding: 22px 28px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
 }
 
 .back-link {
-    display: inline-block;
-    margin-bottom: 20px;
-    color: #2166F3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #0052CC;
     text-decoration: none;
-    font-weight: bold;
+    width: fit-content;
 }
 
 .back-link:hover {
     text-decoration: underline;
 }
 
+.header h1 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 4px;
+}
+
+.header p {
+    font-size: 13px;
+    color: #6B7280;
+}
+
+/* Grid 2 kolom detail kos (kiri) dan pemilik + keputusan (kanan) */
+.detail-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.detail-col-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+}
+
+/* Kartu bagian detail */
 .card {
-    background: white;
-    border: 1px solid #E2E8F0;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E7EB;
     border-radius: 12px;
-    padding: 25px;
-    margin-bottom: 20px;
-}
-
-.photo {
+    padding: 18px 22px;
     width: 100%;
-    max-height: 400px;
-    object-fit: cover;
-    border-radius: 10px;
-    margin-bottom: 20px;
 }
 
-.no-photo {
-    background: #DCE9FF;
-    padding: 70px 20px;
-    text-align: center;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    color: #718096;
+.card > p {
+    font-size: 12.5px;
+    color: #6B7280;
+    margin-bottom: 14px;
+    line-height: 1.5;
 }
 
 .section-title {
-    font-size: 18px;
-    margin-bottom: 18px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #111827;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #F3F4F6;
 }
 
+/* Tampilan foto kos */
+.photo {
+    display: block;
+    width: 100%;
+    max-height: 330px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #E5E7EB;
+}
+
+.no-photo {
+    height: 200px;
+    width: 100%;
+    border-radius: 10px;
+    background-color: #F3F4F6;
+    color: #6B7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+}
+
+/* Grid 2 kolom label & nilai informasi */
 .info {
     display: grid;
-    grid-template-columns: 180px 1fr;
-    gap: 14px;
+    grid-template-columns: 155px minmax(0, 1fr);
+    gap: 10px 16px;
+    align-items: start;
+    font-size: 12.5px;
 }
 
 .info-label {
-    color: #718096;
+    color: #6B7280;
+    font-weight: 500;
 }
 
 .info-value {
-    color: #15336F;
-    font-weight: 500;
-    overflow-wrap: anywhere;
+    color: #111827;
+    font-weight: 600;
+    line-height: 1.55;
+    word-break: break-word;
 }
 
+/* Badge status verifikasi */
 .status {
     display: inline-block;
-    background: #FFF4D6;
-    color: #956500;
-    padding: 6px 12px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
 }
 
+.status.is-menunggu {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.status.is-disetujui {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.status.is-ditolak {
+    background-color: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Tombol keputusan verifikasi */
 .actions {
     display: flex;
-    gap: 12px;
+    align-items: center;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-top: 20px;
 }
 
 .btn {
     border: none;
     border-radius: 8px;
-    padding: 12px 20px;
+    padding: 9px 16px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
     cursor: pointer;
-    font-weight: bold;
-    font-size: 14px;
-    text-decoration: none;
+    transition: background-color 0.15s ease;
 }
 
 .btn-approve {
-    background: #16A765;
-    color: white;
+    background-color: #059669;
+    color: #FFFFFF;
 }
 
 .btn-approve:hover {
-    background: #128C54;
+    background-color: #047857;
 }
 
 .btn-reject {
-    background: #DC3545;
-    color: white;
+    background-color: #DC2626;
+    color: #FFFFFF;
 }
 
 .btn-reject:hover {
-    background: #B02A37;
+    background-color: #B91C1C;
 }
 
-.btn-back {
-    background: #DCE9FF;
-    color: #2166F3;
-}
-
-@media (max-width: 600px) {
-    body {
-        padding: 15px;
+/* Responsif untuk tablet dan layar kecil */
+@media (max-width: 960px) {
+    .detail-main-grid {
+        grid-template-columns: 1fr;
     }
+}
 
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+    .admin-topbar,
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
     .info {
         grid-template-columns: 1fr;
-        gap: 6px;
+        gap: 4px;
     }
-
-    .info-value {
-        margin-bottom: 10px;
+    .info-label {
+        margin-top: 6px;
     }
 }
